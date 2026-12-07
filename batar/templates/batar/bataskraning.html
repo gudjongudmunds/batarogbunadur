@@ -2,33 +2,54 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Hér er hægt að skrá bát á söluskrá hjá okkur.
+Skráning á bát
 {% endblock %}
 
 {% block title %}
 Skráning á bát
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-    <div class="form-container">
-        <h3>Skráðu bát hér:</h3>
-        <h5>{{ message_upph }}</h5>
-        <form method="post" action="" enctype="multipart/form-data">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Skrá!</button>  
-        </form>          
-        <h5>{{ message_uppl }}</h5>
-    </div>
-{% endblock %}
 
-{% block content2 %}
-{% endblock %}
+<div class="form-container">
 
-{% block content3 %}
+    <h2 style="text-align:center;">
+        Skráning á bát
+    </h2>
+
+    <p style="text-align:center;">
+        Fylltu út formið hér að neðan til að skrá bát á söluskrá
+        Báta og búnaðar.
+    </p>
+
+    {% if message_upph %}
+        <h5 style="text-align:center;">
+            {{ message_upph }}
+        </h5>
+    {% endif %}
+
+<form method="post"
+      action=""
+      enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Skrá bát
+    </button>
+
+</form>
+
+    {% if message_uppl %}
+        <h5 style="text-align:center;">
+            {{ message_uppl }}
+        </h5>
+    {% endif %}
+
+</div>
+
+<script src="{% static 'scripts/js.js' %}"></script>
+
 {% endblock %}

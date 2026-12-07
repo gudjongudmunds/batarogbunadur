@@ -2,27 +2,40 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
+Þetta er síða fyrir Báta og búnað skipasölu.
 Hér er hægt að senda inn fyrirspurn um aflaheimildir sem eru til sölu hjá okkur.
 {% endblock %}
 
 {% block title %}
-Fyrirspurn um {{ form.boat_name.value }}
+Fyrirspurn um aflaheimild
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
 <div class="form-container">
-    <h3>Fyrirspurn um {{ form.boat_name.value }}</h3>
-    <form method='POST'>
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type='submit'>Send</button>
+
+    <h2 class="quota-title" style="text-align:center;">
+        Fyrirspurn um aflaheimild
+    </h2>
+
+    <p style="text-align:center;">
+        Fyrirspurn vegna:
+        <strong>{{ slug }}</strong>
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Senda fyrirspurn
+        </button>
+
     </form>
+
 </div>
+
 {% endblock %}
 
 {% block content2 %}

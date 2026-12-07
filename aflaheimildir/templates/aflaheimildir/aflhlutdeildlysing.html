@@ -1,0 +1,125 @@
+{% extends 'heim/base.html' %}
+{% load static %}
+{% load custom_filters %}
+
+{% block meta_description %}
+Þetta er síða fyrir Báta og búnað skipasölu.
+Hér er lýsing á aflahlutdeild sem er til sölu hjá okkur.
+{% endblock %}
+
+{% block title %}
+Aflahlutdeild - {{ object.tegsjavaraf }}
+{% endblock %}
+
+{% block content1 %}
+
+<h1 class="quota-title" style="text-align:center;">
+    {{ object.tegund }}
+</h1>
+
+<p style="text-align:center;">
+    Síðast uppfært {{ object.uppf_dags|date:'d.m.Y' }}
+</p>
+
+<table class="short-table">
+
+    {% if object.lmynd %}
+    <tr>
+        <td colspan="2">
+            <img src="{{ object.lmynd.url }}"
+                 alt="{{ object.tegsjavaraf }}"
+                 class="table-image img-responsive">
+        </td>
+    </tr>
+    {% endif %}
+
+    <tr>
+        <td>Tegund aflaheimildar:</td>
+        <td>{{ object.teg_hlutd }}</td>
+    </tr>
+    {% if object.bat_nr %}
+    <tr>
+        <td>Af bát nr.:</td>
+        <td>{{ object.bat_nr|default:"Óþekkt" }}</td>
+    </tr>
+    {% endif %}
+    <tr>
+        <td>Tegund sjávarafurða:</td>
+        <td>{{ object.tegsjavaraf }}</td>
+    </tr>
+    {% if object.afl_hlutd %}
+    <tr>
+        <td>Aflahlutdeild:</td>
+        <td>{{ object.afl_hlutd }}</td>
+    </tr>
+    {% endif %}
+
+    {% if object.magn_sid_uthl %}
+    <tr>
+        <td>Magn síðustu úthlutunar:</td>
+        <td>{{ object.magn_sid_uthl_birting }} </td>
+    </tr>
+    {% endif %}
+
+    {% if object.aaetl_samt_verd %}
+    <tr>
+        <td>Verð:</td>
+        <td>
+            {{ object.aaetl_samt_verd|format_number|default:"Óskað er eftir tilboði" }}
+        </td>
+    </tr>
+    {% endif %}
+</table>
+
+<table class="short-table">
+
+    {% if object.lys_bob %}
+    <tr>
+        <td>
+            <h3>Lýsing</h3>
+        </td>
+    </tr>
+
+    <tr>
+        <td>
+            {{ object.lys_bob |linebreaks }}
+        </td>
+    </tr>
+    {% endif %}
+
+</table>
+
+
+<script src="{% static 'scripts/js.js' %}"></script>
+
+{% endblock %}
+
+{% block content2 %}
+{% endblock %}
+
+{% block content3 %}
+
+<table class="short-table">
+
+    <tr>
+        <td>
+            <h3>Fyrirspurn</h3>
+        </td>
+    </tr>
+
+    <tr>
+        <td style="text-align:center;">
+
+        <a href="{% url 'aflaheimfyrirspurn_sida' 'aflhlutdeild' object.slug %}"
+            class="boat-enquiry-btn">
+
+            Senda fyrirspurn um aflahlutdeild
+
+        </a>
+
+        </td>
+    </tr>
+
+</table>
+
+{% endblock %}

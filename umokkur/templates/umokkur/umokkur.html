@@ -2,28 +2,118 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Hér eru allar upplýsingar um starfssemi, starfsmenn, opnunartíma og sögu félagsins.
+Þetta er síða fyrir Báta og búnað skipasölu.
+Hér eru upplýsingar um starfsemi félagsins, sögu, opnunartíma og þjónustu.
 {% endblock %}
 
 {% block title %}
 Um okkur
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
-{% block content1 %} 
-    <h1 align='center'>Um okkur</h1>
-    <table class="short-table">
-    <tr><td>Bátar og búnaður hóf starfssemi árið 1980 og hefur á löngum starfstíma haft milligöngu um mikinn fjölda báta, búnaðar, aflaheimilda, fyrirtækja og annars sem tengist sjávarútvegi. Bátar og búnaður hefur í gegnum árin verið þekkt fyrir traust, þekkingu og árangur.  Við höfum reynslu af öllum gerðum báta og skipa.</td></tr>
-    <tr><td>Hafið samband við Guðjón Guðmundsson löggiltan fasteigna-, skipa- og fyrirtækjasala í síma 562 2551.</td></tr>
-    <tr><td><h3>Opnunartími:</h3></td></tr>
-    <tr><td>Hægt er að ná okkur í síma 562 2551 milli kl. 15.00-18.00 alla virka daga, símtöl flutt í gsm símanúmer.  Öllum tölvupósti svarað: skip@batarogbunadur.is eða gudjon@batarogbunadur.is.</td></tr>
-    <tr><td><h3>Staðsetning:</h3></td></tr>
-    <tr><td>Skrifstofu- og fundaraðstaða er í Akralind í Kópavogi en þó ekki opið á föstum tímum. Hafið endilega samband símleiðis eða í gegnum tölvupóst.  Póst skal senda á:  Bátar og búnaður ehf., pósthólf nr. 17, 202 Kópavogur.</td></tr>
-    </table> 
+{% block content1 %}
+
+<h1 style="text-align:center;">
+    Um Báta og búnað ehf.
+</h1>
+
+<p style="text-align:center;">
+    Traust þjónusta við sölu báta, búnaðar,
+    aflaheimilda og fyrirtækja.
+</p>
+
+<div class="form-container">
+
+    <h2 class="boat-title">
+        Saga fyrirtækisins
+    </h2>
+
+    <p>
+        Bátar og búnaður hóf starfsemi árið 1980 og hefur á
+        löngum starfstíma haft milligöngu um mikinn fjölda báta,
+        búnaðar, aflaheimilda, fyrirtækja og annarra eigna sem
+        tengjast sjávarútvegi.
+    </p>
+
+    <p>
+        Fyrirtækið hefur í gegnum árin verið þekkt fyrir traust,
+        þekkingu og árangur. Við höfum reynslu af öllum helstu
+        gerðum báta og skipa.
+    </p>
+
+</div>
+
+<div class="form-container">
+
+    <h2 class="boat-title">
+        Starfsmaður/ábyrgðarmaður
+    </h2>
+
+    <p>
+        Guðjón Guðmundsson</BR>
+        kt. 141270-4279</BR>
+        Löggiltur fasteigna-, skipa- og fyrirtækjasali</BR>
+        Guðjón er eini eigandi og starfsmaður félagsins.
+    </p>
+
+</div>
+
+<div class="form-container">
+
+    <h2 class="boat-title">
+        Hafðu samband
+    </h2>
+    <p>
+            <strong>
+                📞 562 2551
+            </strong>
+    </p>
+    <p>
+        Símtöl eru flutt í gsm síma.</BR>
+        Hringjum til baka í öll símanúmer ef við náum ekki að svara.
+    </p>
+
+    <p>
+        Erum aðallega á vaktinni milli kl. 16-19 virka daga.</BR>
+        Erum einnig á vaktinni á laugardögum.
+    </p>    
+
+    <p>
+        Tölvupóstur:
+        <a href="mailto:skip@batarogbunadur.is">
+            skip@batarogbunadur.is
+        </a></BR>
+        eða:<a href="mailto:gudjon@batarogbunadur.is">
+            gudjon@batarogbunadur.is
+        </a></BR>
+        Svörum öllum tölvupósti!
+    </p>
+
+    <p>
+        Einnig hægt að senda fyrirspurn <a href="{% url 'fyrirspurn_sida' %}">hér</a>!</BR>
+        Svörum öllum fyrirspurnum.
+    </p>
+
+</div>
+
+<div class="form-container">
+
+    <h2 class="boat-title">
+        Staðsetning
+    </h2>
+
+    <p>
+        Fundaraðstaða er í Akralind í Kópavogi.
+    </p>
+
+    <p>
+        Póstfang:</BR>
+        Bátar og búnaður ehf.<br>
+        Pósthólf 17<br>
+        202 Kópavogur
+    </p>
+
+</div>
+
 {% endblock %}
 
 {% block content2 %}
@@ -31,4 +121,3 @@ Um okkur
 
 {% block content3 %}
 {% endblock %}
-

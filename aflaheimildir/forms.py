@@ -1,52 +1,127 @@
 from django import forms
-from .models import AflaheimFyrirspurn, Aflaheim
+from .models import (
+    Aflhlutdeild,
+    Aflamark,
+    Grasleyfi,
+    Tegundsjavaraf,
+)
 
-class AflaheimfyrirspurnForm(forms.ModelForm):
-    boat_name = forms.CharField(
-        max_length=100, 
-        required=False, 
-        widget=forms.HiddenInput()
-        )
+from .models import AflaheimFyrirspurn
+
+
+class AflaheimFyrirspurnForm(forms.ModelForm):
+
     class Meta:
         model = AflaheimFyrirspurn
+
         fields = [
-            'tengil_nafn', 
-            'tengil_tp', 
-            'tengil_simi', 
-            'fyrirspurn'
+            'tengil_nafn',
+            'tengil_tp',
+            'tengil_simi',
+            'fyrirspurn',
         ]
+
         labels = {
             'tengil_nafn': 'Tengiliður',
             'tengil_tp': 'Tölvupóstur',
             'tengil_simi': 'Sími',
-            'fyrirspurn': 'Skráðu fyrirspurn hér'
+            'fyrirspurn': 'Skráðu fyrirspurn hér',
+        }
+        
+
+class AflhlutdeildForm(forms.ModelForm):
+
+    class Meta:
+        model = Aflhlutdeild
+
+        fields = [
+            'lys_selj',
+            'tengil_nafn',
+            'tengil_tp',
+            'tengil_simi',
+        ]
+
+        labels = {
+            'lys_selj': 'Lýsing',
+            'tengil_nafn': 'Nafn',
+            'tengil_tp': 'Tölvupóstur',
+            'tengil_simi': 'Sími',
         }
 
     def __init__(self, *args, **kwargs):
-        boat = kwargs.pop('boat', None)
         super().__init__(*args, **kwargs)
-        if boat:
-            self.fields['boat_name'].initial = boat.nafn
 
-class AflaheimskraningForm(forms.ModelForm):
+        self.fields['lys_selj'].initial = (
+            'Í aflamarki eða krókaaflamarki: \n'
+            'Fisktegund: \n'
+            'Tengt skipi nr.: \n'
+            'Hlutdeild (%): \n'
+            'Síðast úthlutað (kg): \n'
+            'Verðhugmynd: \n'
+            'Annað: '
+        )
+
+
+class AflamarkForm(forms.ModelForm):
+
     class Meta:
-        model = Aflaheim
-        fields = ['tegundaflah', 
-                  'bat_nr', 
-                  'tegsjavaraf', 
-                  'ktaflah',
-                  'lys_selj',
-                  'tengil_nafn', 
-                  'tengil_tp', 
-                  'tengil_simi', 
-                  ]
+        model = Aflamark
+
+        fields = [
+            'lys_selj',
+            'tengil_nafn',
+            'tengil_tp',
+            'tengil_simi',
+        ]
+
         labels = {
-            'tegundaflah':'Veldu aflaheimild', 
-            'bat_nr':'Tengt bát', 
-            'tegsjavaraf':'Tegund veiðiheimild',
-            'ktaflah':'Kennitala eiganda aflaheimilda',
-            'lys_selj':'Lýsing',
-            'tengil_nafn':'Nafn tengiliðs',
-            'tengil_tp':'Tölvupóstur tengiliðs',
-            'tengil_simi':'Sími tengiliðs',
-            }
+            'lys_selj': 'Lýsing',
+            'tengil_nafn': 'Nafn',
+            'tengil_tp': 'Tölvupóstur',
+            'tengil_simi': 'Sími',
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['lys_selj'].initial = (
+            'Í aflamarki eða krókaaflamarki: \n'
+            'Fisktegund: \n'
+            'Tengt skipi nr.: \n'
+            'Magn (kg): \n'
+            'Verðhugmynd: \n'
+            'Annað: '
+        )
+
+class GrasleyfiForm(forms.ModelForm):
+
+    class Meta:
+        model = Grasleyfi
+
+        fields = [
+            'lys_selj',
+            'tengil_nafn',
+            'tengil_tp',
+            'tengil_simi',
+        ]
+
+        labels = {
+            'lys_selj': 'Lýsing',
+            'tengil_nafn': 'Nafn',
+            'tengil_tp': 'Tölvupóstur',
+            'tengil_simi': 'Sími',
+        }
+
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['lys_selj'].initial = (
+            'Stærð leyfis (brt.): \n'
+            'Númer leyfis (ef vitað): \n'
+            'Tengt við skip nr.: \n'
+            'Verðhugmynd: \n'
+            'Aðrar upplýsingar: '
+        )
+
+        pass

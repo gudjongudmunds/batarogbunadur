@@ -2,29 +2,187 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Hér er hægt að skrá aflaheimildir á þorski, ýsu, ufsa, steinbít, grásleppu, kolmuna, og fleira til sölu hjá okkur.  
-Bæði aflamark, krókaaflamark, aflahlutdeild og krókaaflahlutdeild.
+Þetta er síða fyrir Báta og búnað skipasölu.
+
+Hér er hægt að skrá aflaheimildir á þorski, ýsu, ufsa,
+steinbít, grásleppu, kolmuna og fleira til sölu hjá okkur.
+
+Bæði aflamark, krókaaflamark,
+aflahlutdeild og krókaaflahlutdeild.
 {% endblock %}
 
 {% block title %}
 Skráning aflaheimilda
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-
 {% block content1 %}
+
 <div class="form-container">
-    <h3>Skráðu aflaheimildir:</h3>
-    <form method='POST'>
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type='submit'>Send</button>
-    </form>
-    <h5>{{ message_aflah }}</h5>
+
+    <h2 class="quota-title text-center">
+        Skráning aflaheimilda
+    </h2>
+
+    <p class="text-center">
+        Veldu fyrst tegund aflaheimildar sem þú vilt skrá.
+    </p>
+
+    <div class="quota-cards">
+
+        <div class="quota-card" onclick="showForm('hlutdeild')">
+            <h3>Aflahlutdeild</h3>
+            <p>
+                Skrá aflahlutdeild eða
+                krókaaflahlutdeild.
+            </p>
+        </div>
+
+        <div class="quota-card" onclick="showForm('aflamark')">
+            <h3>Aflamark</h3>
+            <p>
+                Skrá aflamark eða
+                krókaaflamark.
+            </p>
+        </div>
+
+        <div class="quota-card" onclick="showForm('grasleyfi')">
+            <h3>Grásleppuleyfi</h3>
+            <p>
+                Skrá grásleppuleyfi til sölu.
+            </p>
+        </div>
+
+    </div>
+
+    {% if message_aflah %}
+        <div class="alert alert-info mt-4">
+            {{ message_aflah }}
+        </div>
+    {% endif %}
+
+    <!-- AFLAHLUTDEILD -->
+
+    <div
+        id="hlutdeild-form"
+        class="quota-form"
+        style="display:none;"
+    >
+
+        <h3>Aflahlutdeild</h3>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="form_type"
+                value="hlutdeild"
+            >
+
+            {{ aflhlutdeild_form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Skrá aflahlutdeild
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- AFLAMARK -->
+
+    <div
+        id="aflamark-form"
+        class="quota-form"
+        style="display:none;"
+    >
+
+        <h3>Aflamark</h3>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="form_type"
+                value="aflamark"
+            >
+
+            {{ aflamark_form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Skrá aflamark
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- GRÁSLEPPULEYFI -->
+
+    <div
+        id="grasleyfi-form"
+        class="quota-form"
+        style="display:none;"
+    >
+
+        <h3>Grásleppuleyfi</h3>
+
+        <form method="post">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="form_type"
+                value="grasleyfi"
+            >
+
+            {{ grasleyfi_form.as_p }}
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Skrá grásleppuleyfi
+            </button>
+
+        </form>
+
+    </div>
+
 </div>
+
+<script>
+
+function showForm(formName) {
+
+    document.getElementById('hlutdeild-form').style.display = 'none';
+    document.getElementById('aflamark-form').style.display = 'none';
+    document.getElementById('grasleyfi-form').style.display = 'none';
+
+    let selectedForm = document.getElementById(
+        formName + '-form'
+    );
+
+    selectedForm.style.display = 'block';
+
+    selectedForm.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+</script>
+
 {% endblock %}
 
 {% block content2 %}

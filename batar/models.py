@@ -1,7 +1,19 @@
 from django.db import models
 from django.utils.text import slugify
+from django.core.validators import RegexValidator
 import os
 
+
+simi_validator = RegexValidator(
+    regex=r'^\+?[0-9 ]{7,15}$',
+    message='Sláðu inn gilt símanúmer'
+)
+
+
+simi_validator = RegexValidator(
+    regex=r'^\+?[0-9 ]{7,15}$',
+    message='Sláðu inn gilt símanúmer'
+)
 
 def dynamic_upload_path(instance, filename):
     folder_name = slugify(instance.nr)
@@ -121,7 +133,7 @@ class Batar(models.Model):
     fiskistofa= models.TextField(null=True, blank=True)
     tengil_nafn= models.CharField(null=True, blank=True, max_length=100)
     tengil_tp= models.EmailField(null=True, blank=True)
-    tengil_simi= models.CharField(max_length=20, null=True, blank=True)
+    tengil_simi= models.CharField(max_length=20,validators=[simi_validator],null=True,blank=True)
     notes= models.TextField(null=True, blank=True)
     att= models.ForeignKey(Att, on_delete=models.CASCADE, null=True, blank=True)
     lmynd= models.ImageField(upload_to=dynamic_upload_path, null=True, blank=True)
@@ -145,7 +157,7 @@ class Batar(models.Model):
     mynd18= models.ImageField(upload_to=dynamic_upload_path, null=True, blank=True)
     mynd19= models.ImageField(upload_to=dynamic_upload_path, null=True, blank=True)
     mynd20= models.ImageField(upload_to=dynamic_upload_path, null=True, blank=True)
-    soluyfirl= models.FileField(upload_to=dynamic_upload_path, null=True, blank=True)
+    heildsko= models.FileField(upload_to=dynamic_upload_path, null=True, blank=True)
     slug= models.SlugField(unique=True, db_index=True)
 
     def __str__(self): 
@@ -162,7 +174,7 @@ class BatarFyrirspurn(models.Model):
     nafn = models.CharField(max_length=30, null=True, blank=True)
     tengil_nafn= models.CharField(null=True, blank=True, max_length=100)
     tengil_tp= models.EmailField(null=True, blank=True)
-    tengil_simi= models.CharField(max_length=20, null=True, blank=True)
+    tengil_simi= models.CharField(max_length=20,validators=[simi_validator],null=True,blank=True)
     fyrirspurn = models.TextField(null=True, blank=True)
     svarad = models.DateField(null=True, blank=True)
     

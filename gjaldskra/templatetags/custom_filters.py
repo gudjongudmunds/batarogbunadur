@@ -50,3 +50,23 @@ def div(value, arg):
         return float(value) / float(arg)
     except (ValueError, TypeError, ZeroDivisionError):
         return None
+
+@register.filter
+def millions(value):
+
+    if value is None:
+        return ''
+
+    value = float(value) / 1000000
+
+    if value.is_integer():
+        return str(int(value))
+
+    return f"{value:.1f}".replace('.', ',')
+
+@register.filter
+def thousand_sep(value):
+    try:
+        return f"{int(value):,}".replace(",", ".")
+    except (ValueError, TypeError):
+        return value

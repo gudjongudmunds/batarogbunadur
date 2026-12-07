@@ -2,25 +2,56 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Takk fyrir skráningu á aflaheimildum hjá okkur.
+Þakka þér fyrir skráningu á aflaheimildum hjá Báta og búnaði.
+Við höfum móttekið skráninguna og verðum í sambandi eins fljótt og auðið er.
 {% endblock %}
 
 {% block title %}
 Takk fyrir skráningu á aflaheimildum
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Takk fyrir skráningu á aflaheimildum!</h1>
-    <table class="short-table">
-        <tr>
-            <td><h4>ATH!  Skipasali fer yfir skráninguna áður en aflaheimildirnar eru skráðar á söluskrá, m.a. gæti skipasali þurft umboð frá eiganda áritað með rafrænum skilríkjum.  Skipasali verður í sambandi vegna þessa.</h4></td>
-        </tr>
-    </table>
+
+<div class="thankyou-container">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1 class="quota-title" style="text-align:center;">
+            Takk fyrir skráninguna!
+        </h1>
+
+        <p class="thankyou-text" style="text-align:center;">
+            Við höfum móttekið skráningu á aflaheimildunum og verðum í sambandi eins fljótt og auðið er.
+        </p>
+
+
+        <div class="action-buttons"
+             style="display:flex; justify-content:center; gap:15px; flex-wrap:wrap;">
+
+            <a href="{% url 'index_sida' %}"
+               class="action-btn">
+
+                Á forsíðu
+
+            </a>
+
+            <a href="{% url 'aflaheimlisti_sida' %}"
+               class="action-btn secondary-btn">
+
+                Skoða aflaheimildir
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
 
 {% block content2 %}

@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
+Þetta er síða fyrir Báta og búnað skipasölu.
 Hérna er hægt að skrá fyrirspurn og senda inn.
 {% endblock %}
 
@@ -10,24 +10,28 @@ Hérna er hægt að skrá fyrirspurn og senda inn.
 Fyrirspurn
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Hafa samband!</h1>
-<table class="short-table">
-    <tr><td>Hægt er að ná okkur í síma milli kl. 15.00-18.00 í síma 562 2551 alla virka daga, símtöl flutt í gsm símanúmer, símsvari ef ekki er svarað.</td></tr>
-    <tr><td>Skrifstofu- og fundaraðstaða er í Mjóddinni Álfabakka í Reykjavík en þó ekki opið á föstum tímum.</td></tr>
-</table> 
-<h3 style="text-align: center;">Sendu okkur fyrirspurn:</h3>
+
+<h3 class="center-text">
+    Sendu okkur fyrirspurn
+</h3>
+
 <div class="form-container">
-<form method='POST'>
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type='submit'>Send</button>
-</form>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Senda fyrirspurn
+        </button>
+
+    </form>
+
 </div>
+
 {% endblock %}
 
 {% block content2 %}

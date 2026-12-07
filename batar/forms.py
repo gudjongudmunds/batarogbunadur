@@ -59,6 +59,28 @@ class BatarskraningForm(forms.ModelForm):
                  'mynd19', 
                  'mynd20'
                  ]
+        widgets = {
+            'mynd1': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd2': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd3': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd4': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd5': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd6': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd7': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd8': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd9': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd10': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd11': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd12': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd13': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd14': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd15': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd16': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd17': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd18': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd19': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+            'mynd20': forms.ClearableFileInput(attrs={'class': 'image-upload'}),
+        }
         labels = {
             'nr':'Nr. báts', 
             'nafn':'Nafn og umdæmisnúmer báts', 
@@ -69,7 +91,7 @@ class BatarskraningForm(forms.ModelForm):
             'tengil_nafn':'Nafn tengiliðs',
             'tengil_tp':'Tölvupóstur tengiliðs',
             'tengil_simi':'Sími tengiliðs',
-            'mynd1':'Tengdu mynd nr. 1',
+            'mynd1':'Tengdu mynd nr. 1 (hægt að tengja allt að 20 myndir)',
             'mynd2':'Tengdu mynd nr. 2',
             'mynd3':'Tengdu mynd nr. 3',
             'mynd4':'Tengdu mynd nr. 4',
@@ -86,7 +108,7 @@ class BatarskraningForm(forms.ModelForm):
             'mynd15':'Tengdu mynd nr. 15',
             'mynd16':'Tengdu mynd nr. 16',
             'mynd17':'Tengdu mynd nr. 17',
-            'mynd18':'Tengdu mynd nr. 18',
+            'mynd18':'Tengdu mynd nr. 18 (þrjár myndir í viðbót)',
             'mynd19':'Tengdu mynd nr. 19',
-            'mynd20':'Tengdu mynd nr. 20',
+            'mynd20':'Tengdu mynd nr. 20 (síðast myndin)',
             }

@@ -2,25 +2,72 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Takk fyrir að skrá bát á söluskrá hjá okkur.
+Þakka þér fyrir að skrá bát á söluskrá hjá Báta og búnaði.
 {% endblock %}
 
 {% block title %}
 Takk fyrir skráninguna
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Takk fyrir skráninguna!</h1>
-    <table class="short-table"> 
-    <tr>
-        <td><h4>ATH!  Skipasali fer yfir skráninguna áður en bátur er skráður á söluskrá, m.a. þarf skipasali umboð frá eiganda áritað með rafrænum skilríkjum.  Skipasali verður í sambandi vegna þessa.</h4></td>
-    </tr>
-</table>
+
+<div class="thankyou-container">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1 class="thankyou-title">
+
+            Takk fyrir skráninguna!
+
+        </h1>
+
+        <p class="thankyou-text">
+
+            Við höfum móttekið skráninguna þína.
+
+        </p>
+
+        <p class="thankyou-text">
+
+            Skipasali fer yfir skráninguna og verður í sambandi 
+            uppá að fá nánari lýsingu ef þörf er á því.</BR>
+            Skipasali þarf einnig að fá umboð frá eiganda skips til að mega skrá skipið
+            og verður í sambandi vegna þessa.
+        </p>
+        <p class="thankyou-text">
+
+            ATH! Ef þú vilt senda fleiri myndir eða leiðrétta lýsingu sendu okkur þá tölvupóst á
+            <a href="mailto:skip@batarogbunadur.is">
+            skip@batarogbunadur.is</a>.
+
+        </p>
+
+        <div class="action-buttons">
+
+            <a href="{% url 'index_sida' %}"
+               class="action-btn">
+
+                Á forsíðu
+
+            </a>
+
+            <a href="{% url 'baturlisti_sida' %}"
+               class="action-btn secondary-btn">
+
+                Skoða báta
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
 
 {% block content2 %}

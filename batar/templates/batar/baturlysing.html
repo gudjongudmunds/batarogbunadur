@@ -13,14 +13,135 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
 {% endblock %}
 
 {% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
 {% endblock %}
 
 {% block content1 %}
-<h2 align='center'>Upplýsingar um bátinn {{ batar.nafn }}: </h2>
+
+<table class="short-table"> 
+<tr><td colspan="2"><h3 class="boat-title">Myndir - {{ batar.nafn }}</h3></td></tr>
+</table>
+<div class="gallery-container">
+
+<div class="gallery-main">
+
+    <button class="gallery-arrow gallery-prev"
+            onclick="previousImage()">
+        &#10094;
+    </button>
+
+    <img id="currentImage"
+         src="{{ batar.mynd1.url }}"
+         alt="{{ batar.nafn }}">
+
+    <button class="gallery-arrow gallery-next"
+            onclick="nextImage()">
+        &#10095;
+    </button>
+
+</div>
+
+<div class="gallery-counter">
+    <span id="imageCounter"></span>
+</div>
+
+    <div class="gallery-thumbs">
+
+        {% if batar.mynd1 %}
+        <img src="{{ batar.mynd1.url }}">
+        {% endif %}
+
+        {% if batar.mynd2 %}
+        <img src="{{ batar.mynd2.url }}">
+        {% endif %}
+
+        {% if batar.mynd3 %}
+        <img src="{{ batar.mynd3.url }}">
+        {% endif %}
+
+        {% if batar.mynd4 %}
+        <img src="{{ batar.mynd4.url }}">
+        {% endif %}
+
+        {% if batar.mynd5 %}
+        <img src="{{ batar.mynd5.url }}">
+        {% endif %}
+
+        {% if batar.mynd6 %}
+        <img src="{{ batar.mynd6.url }}">
+        {% endif %}
+
+        {% if batar.mynd7 %}
+        <img src="{{ batar.mynd7.url }}">
+        {% endif %}
+
+        {% if batar.mynd8 %}
+        <img src="{{ batar.mynd8.url }}">
+        {% endif %}
+
+        {% if batar.mynd9 %}
+        <img src="{{ batar.mynd9.url }}">
+        {% endif %}
+
+        {% if batar.mynd10 %}
+        <img src="{{ batar.mynd10.url }}">
+        {% endif %}
+
+        {% if batar.mynd11 %}
+        <img src="{{ batar.mynd11.url }}">
+        {% endif %}
+
+        {% if batar.mynd12 %}
+        <img src="{{ batar.mynd12.url }}">
+        {% endif %}
+
+        {% if batar.mynd13 %}
+        <img src="{{ batar.mynd13.url }}">
+        {% endif %}
+
+        {% if batar.mynd14 %}
+        <img src="{{ batar.mynd14.url }}">
+        {% endif %}
+
+        {% if batar.mynd15 %}
+        <img src="{{ batar.mynd15.url }}">
+        {% endif %}
+
+        {% if batar.mynd16 %}
+        <img src="{{ batar.mynd16.url }}">
+        {% endif %}
+
+        {% if batar.mynd17 %}
+        <img src="{{ batar.mynd17.url }}">
+        {% endif %}
+
+        {% if batar.mynd18 %}
+        <img src="{{ batar.mynd18.url }}">
+        {% endif %}
+
+        {% if batar.mynd19 %}
+        <img src="{{ batar.mynd19.url }}">
+        {% endif %}
+
+        {% if batar.mynd20 %}
+        <img src="{{ batar.mynd20.url }}">
+        {% endif %}
+
+    </div>
+
+</div>
+
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightboxImage"
+         class="lightbox-content">
+</div>
+
+{% endblock %}
+
+{% block content2 %}
+
     <table class="short-table">   
-        <tr><td colspan='2'><img src="{{ batar.mynd1.url }}" class='img-responsive'></td></tr>
-        <tr><td colspan='2'><a href="#myndir" class="detail-link">Fara í myndaalbum!</a></td></tr>
+        <tr><td colspan="2"><h3 class="boat-title">Upplýsingar - {{ batar.nafn }}</h3></td></tr>
         <tr><td><i>Síðast uppfært (dags.):</i></td><td><i>{{ batar.uppf_dags|date:'d.m.Y' }}</i></td></tr>
         <tr><td><b>Skipaskrárnúmer:</b> </td><td><b>{{ batar.nr }}</b></td></tr>
         <tr><td>Tegund: </td><td>{{ batar.tegund }}</td></tr>
@@ -34,10 +155,9 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
         {% if batar.svaedi %}
         <tr><td>Strandveiðisvæði: </td><td>{{ batar.svaedi }}</td></tr>
         {% endif %}
-        <tr><td colspan='2'><a href='{% url 'baturfyrirspurn_sida' batar.slug %}'class="detail-link" >Sendu inn fyrirspurn um ofangreindan bát nr. {{ batar.nr }}!</a></td></tr>
     </table>
     <table class="short-table">
-        <tr><td colspan="2"><h3>Vélbúnaður:</h3></td></tr>
+        <tr><td colspan="2"><h3 class="boat-title">Vélbúnaður - {{ batar.nafn }}</h3></td></tr>
         <tr><td>Framleiðandi: </td><td>{{ batar.vel }}</td></tr>
         {% if batar.vel_arg %}
         <tr><td>Árgerð: </td><td>{{ batar.vel_arg }}</td></tr>
@@ -62,8 +182,17 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
         </tr>
         {% endif %}
 
-        {% if batar.hradi_bat %}
-        <tr><td colspan='2' style="text-align: right; font-size: smaller;">
+        {% if batar.keyrsla_vel %}
+        <tr><td>Keyrsla ca. (klst): </td><td>{{ batar.keyrsla_vel|thousand_sep }}</td></tr>
+        {% endif %}
+        {% if batar.lys_vel %}
+        <tr>
+            <td>Annað:</td>
+            <td>{{ batar.lys_vel }}</td>
+        </tr>
+{% endif %}
+       {% if batar.hradi_bat %}
+        <tr><td colspan='2' style="text-align: left; font-size: smaller;">
             <i>
             {% if batar.hradi_bat.hradi_bat == 'Hrað-' %} * Á við um báta sem ganga einhvers staðar á bilinu 18 mílur per klst eða meira.  Upplýsingar um ganghraða koma frá seljanda.
             {% elif batar.hradi_bat.hradi_bat == 'Hæg-' %} * Á við um báta sem ganga einhvers staðar á bilinu 5 til 9 mílur per klst.  Upplýsingar um ganghraða koma frá seljanda.
@@ -73,15 +202,10 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
             </td>
         </tr>
         {% endif %}
-        {% if batar.keyrsla_vel %}
-        <tr><td>Keyrsla ca. (klst): </td><td>{{ batar.keyrsla_vel }}</td></tr>
-        {% endif %}
-        {% if batar.lys_vel %}
-        <tr><td>Annað: </td><td>{{ batar.lys_vel }}</td><tr>
-        {% endif %}
+
     </table>
     <table class="short-table">
-        <tr><td colspan="2"><h3>Tækjabúnaður:</h3></td></tr>
+        <tr><td colspan="2"><h3 class="boat-title">Tækjabúnaður - {{ batar.nafn }}</h3></td></tr>
         <tr><td>Bjargbátur: </td><td>{{ batar.taeki_bjarg }}</td></tr>
         {% if batar.taeki_dypt %}
         <tr><td>Dýptarmælir: </td><td>{{ batar.taeki_dypt }}</td></tr>
@@ -115,7 +239,7 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
         {% endif %}
     </table>
     <table class="short-table">
-        <tr><td colspan="2"><h3>Lýsing:</h3></td></tr>
+        <tr><td colspan="2"><h3 class="boat-title">Lýsing - {{ batar.nafn }}</h3></td></tr>
         <tr><td colspan="2">{{ batar.lys_annad }}</td></tr>
         <tr><td>Gerð báts: </td><td>{{ batar.gerd_bat|default:"Sjá skipasmíðastöð" }}</td></tr>
         {% if batar.stadsetn %}
@@ -124,113 +248,98 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
         {% if batar.skipti %}
         <tr><td>Skipti: </td><td>{{ batar.skipti }}</td></tr>
         {% endif %}
-        <tr><td><b>Ásett verð (ISK):</b></td><td><b>{{ batar.verd_bat|default:"Óskað er eftir tilboði í bátinn!"|format_number }}</b></td></tr>
-    </table>
-    {% include 'includes/framogtilbaka.html' %}       
+        <tr><td><b>Verð:</b></td><td><b>{{ batar.verd_bat|default:"Óskað er eftir tilboði í bátinn!"|format_number }}</b></td></tr>
+    </table>   
     <script src="{% static 'scripts/js.js' %}"></script>
+    {% if batar.sgs or batar.fiskistofa %}
     <table class="adaptive-table">
-        <tr><td colspan="2"><h3>Opinberar upplýsingar af vef (copy/paste):</h3> </td></tr>
-        <tr><td>Samgöngustofa: </td><td>{{ batar.sgs|default:"Ekki skráð" }}</td></tr>
-        {% if batar.fiskistofa %}
-        <tr><td>Fiskistofa: </td><td>{{ batar.fiskistofa }}</td></tr>
+
+        <tr>
+            <td colspan="2">
+            <h3>Opinberar upplýsingar um af vef (copy/paste) - {{ batar.nafn }}</h3>
+            </td>
+        </tr>
+
+        {% if batar.sgs %}
+        <tr>
+            <td>Samgöngustofa:</td>
+            <td>{{ batar.sgs }}</td>
+        </tr>
         {% endif %}
+
+        {% if batar.fiskistofa %}
+        <tr>
+            <td>Fiskistofa:</td>
+            <td>{{ batar.fiskistofa }}</td>
+        </tr>
+        {% endif %}
+
     </table>
+    {% endif %}
+
 {% endblock %}
  
-{% block content2 %}
-    <table align='center' class="smooth-table">
-        <tr><td colspan="2"><h3 id='myndir'>Myndir:</h3> </td></tr>
-        {% if batar.mynd1 %}
-        <tr><td><img src='{{ batar.mynd1.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd2 %}
-        <tr><td><img src='{{ batar.mynd2.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-    </table>
-        {% if batar.mynd5 %}
-        {% include 'includes/framogtilbaka.html' %}   
-        {% endif %}
-    <table align='center' class="smooth-table">   
-        {% if batar.mynd3 %}
-        <tr><td><img src='{{ batar.mynd3.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd4 %}
-        <tr><td><img src='{{ batar.mynd4.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd5 %}
-        <tr><td><img src='{{ batar.mynd5.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd6 %}
-        <tr><td><img src='{{ batar.mynd6.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd7 %}
-        <tr><td><img src='{{ batar.mynd7.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd8 %}
-        <tr><td><img src='{{ batar.mynd8.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd9 %}
-        <tr><td><img src='{{ batar.mynd9.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd10 %}
-        <tr><td><img src='{{ batar.mynd10.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd11 %}
-        <tr><td><img src='{{ batar.mynd11.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd12 %}
-        <tr><td><img src='{{ batar.mynd12.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd13 %}
-        <tr><td><img src='{{ batar.mynd13.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd14 %}
-        <tr><td><img src='{{ batar.mynd14.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd15 %}
-        <tr><td><img src='{{ batar.mynd15.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd16 %}
-        <tr><td><img src='{{ batar.mynd16.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd17 %}
-        <tr><td><img src='{{ batar.mynd17.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd18 %}
-        <tr><td><img src='{{ batar.mynd18.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd19 %}
-        <tr><td><img src='{{ batar.mynd19.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-        {% if batar.mynd20 %}
-        <tr><td><img src='{{ batar.mynd20.url }}' class='img-responsive'></td></tr>
-        {% endif %}
-    </table>
-    {% include 'includes/framogtilbaka.html' %}   
-{% endblock %}
-
 {% block content3 %}
-{% if batar.soluyfirl %}
+{% if batar.heildsko %}
 <table class="short-table">
-    <tr><td><h3>Söluyfirlit:</tr>
-    <tr><td><a href="{{ batar.soluyfirl.url }}" download>Sæktu söluyfirlit fyrir bátinn {{ batar.nafn }} hér!</a></td></tr>
+    <tr><td><h3>Heildarlisti skoðanna - {{ batar.nafn }}</tr>
+    <tr><td><a href="{{ batar.heildsko.url }}" download>Sjá hér heildarlista skoðanna 
+        frá Samgöngustofu hér!</a></td></tr>
 </table>
 {% endif %}
 <table class="short-table">
-    <tr><td><h3>Fyrirspurn:</h3></td></tr>
-    <tr><td><a href='{% url 'baturfyrirspurn_sida' batar.slug %}' class="detail-link">Sendu inn fyrirspurn um bátinn {{ batar.nafn }} hér!</a></td></tr>
+    <tr><td><h3>Fyrirspurn - {{ batar.nafn }}</h3></td></tr>
+    <tr><td><a href="{% url 'baturfyrirspurn_sida' batar.slug %}"
+   class="boat-enquiry-btn">
+
+   Senda fyrirspurn um bátinn!
+
+        </a>
+    </td></tr>
 </table>
-<table class="short-table">
-    <tr><td><h3>Fyrirvari skipasala:</h3></td></tr>
-    <tr><td style="font-size: smaller;">Skipasali vill setja fyrirvara um nákvæmni upplýsinga sem fram koma almennt í kynningu á skipum.  Nýrri upplýsingar kunna 
-        að liggja fyrir um skipið sem komið hafa fram eftir skráningu þess.  Skipasali hefur ekki prufað skipið sjálfur og þar með byggja upplýsingar 
-        sem fram koma, t.a.m. um ástand skips og búnaðar, ganghraða, keyrslu vélar, afl vélar, o.fl., á upplýsingum frá seljanda.  Ástandsskoðun 
-        að hálfu þar til bærra sérfræðinga á vél, tækjum og búnaðir skipsins, liggur ekki fyrir hjá skipasala.</td></tr>
-        <tr><td style="font-size: smaller;">Skipasali tekur fram að ofangreind kynning er ekki söluyfirlit fyrir skipið.  Ef ekki er tengill hér á síðunni við söluyfirlit 
-        (pdf skjal) er hægt að óska eftir söluyfirliti frá skipasala með því að senda fyrirspurn.</td></tr>
-        <tr><td style="font-size: smaller;">Jafnframt skal bent á að misræmi kann að vera í skráningu á afli véla. Afl véla er skráð hjá Samgöngustofu skv.reglugerð nr. 520/2006 
-        þar sem m.a. kemur fram: 'Þegar skráð er afl véla, skal skrá það í kW og miða við mesta stöðuga álag sem framleiðandi gefur upp fyrir umrædda 
-        vélargerð og árgerð.'  Misræmi kann því að vera á afli vélar skv. upplýsingum frá Samgöngustofu og því afli sem gefið er upp á vélaspjaldi 
-        og/eða að hálfu seljanda.</td></tr>
-</table>
+<div class="form-container">
+
+    <h3 class="boat-title">
+        Fyrirvari skipasala
+    </h3>
+
+    <p style="font-size:0.9rem;">
+
+        Skipasali setur eftirfarandi fyrirvara:
+
+    </p>
+
+    <p style="font-size:0.9rem;">
+
+        Nýrri upplýsingar kunna að liggja fyrir um skipið sem komið hafa
+         fram eftir ofangreinda skráningu. Ástandsskoðun að 
+         hálfu sérfræðinga á vél, tækjum og búnaði liggur ekki fyrir hjá skipasala, 
+         þar með byggir lýsing að mestu leiti á upplýsingum frá eiganda skips
+         (eða hans fulltrúum).  Skipasali tekur fram að hann hefur 
+         ekki verið um borð í skipi á siglingu og getur þar með ekki staðfest 
+         né ábyrgst mögulegar upplýsingar seljanda um ganghraða, snúningshraða
+         vélar og aðrar sambærilegar upplýsingar sem eingöngu er hægt að staðfesta 
+         með því að vera um borð í skipi á siglingu.
+
+    </p>
+
+    <p style="font-size:0.9rem;">
+
+        Jafnframt skal bent á að misræmi kann að vera í skráningu á afli véla hjá 
+        Samgöngustofu og framleiðanda vélar.  Afl véla hjá Samgöngustofu er skráð
+        samkvæmt reglugerð nr. 520/2006 þar sem m.a. kemur fram: „Þegar skráð er afl
+        véla, skal skrá það í kW og miða við mesta stöðuga álag sem framleiðandi 
+        gefur upp fyrir umrædda vélargerð og árgerð.“  Skráning á afli vélar hjá 
+        framleiðanda hefur gjarnan önnur viðmið.
+    </p>
+
+    <p style="font-size:0.9rem;">
+
+        Skipasali tekur fram að ofangreind kynning er ekki söluyfirlit fyrir 
+        skipið. Hægt að óska eftir söluyfirliti frá skipasala með því að senda fyrirspurn.
+
+    </p>
+
+</div>
+
 {% endblock %}

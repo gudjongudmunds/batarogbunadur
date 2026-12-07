@@ -3,8 +3,8 @@
 {% load custom_filters %}
 
 {% block meta_description %}
-Þetta er upphafssíða fyrir Báta og búnað skipasölu.  
-Bátar og búnaður er um 50 ára gömul skipasala.  
+Þetta er upphafssíða fyrir Báta og búnað skipasölu.
+Bátar og búnaður er um 50 ára gömul skipasala.
 Við seljum einnig búnað og aflaheimildir.
 {% endblock %}
 
@@ -12,123 +12,178 @@ Við seljum einnig búnað og aflaheimildir.
 Heim - forsíða
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Nýjustu eignir af söluskrá ..</h1>
-<h3 align='center'>Bátar:</h3>
-    <table class="updated-compact-table">
-        <tr>
-            {% for batar in batar_list %}
-            <td class="clickable-cell">
-                <table>
-                    <tr>
-                        <th rowspan="7"><img src="{{ batar.lmynd.url }}"></th>
-                        <td><a href="{% url 'baturlysing_sida' batar.slug %}" class="table-link">{{ batar.nafn }}</a></td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.tegund }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.gerd_bat }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.br_tonn|decimal_comma }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.lengd_bat|decimal_comma }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.hradi_bat }}</td>
-                    </tr>
-                    <tr>
-                        <td>{{ batar.verd_bat|format_number|default:'Tilboð!' }}</td>
-                    </tr>
-                </table>
-            </td>
-            {% endfor %}
-        </tr>
-        <tr><td><a href='{% url 'baturlisti_sida' %}' class="table-link"> .. meira ..</a></td></tr>
-    </table>
-    <script src="{% static 'scripts/js.js' %}"></script>
-</body>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        var cells = document.querySelectorAll('.updated-compact-table .clickable-cell');
-        cells.forEach(function(cell) {
-            cell.addEventListener('click', function() {
-                window.location = this.querySelector('a.table-link').href;
-            });
-        });
-    });    
-</script>
-</body>
+
+<h2 class="section-title boat-title">
+    Nýjustu bátarnir
+</h2>
+
+<div class="latest-boats-grid">
+    {% for batar in batar_list %}
+    <a href="{% url 'baturlysing_sida' batar.slug %}"
+       class="boat-card-link">
+
+        <div class="boat-card">
+
+            <img src="{{ batar.lmynd.url }}"
+                 alt="{{ batar.nafn }}"
+                 class="table-image img-responsive">
+
+            <div class="boat-card-content">
+
+                <span class="table-link">
+                    {{ batar.nafn }}
+                </span>
+
+                <div>
+                    {{ batar.tegund }}
+                    {% if batar.gerd_bat %}
+                        - {{ batar.gerd_bat }}
+                    {% endif %}
+                </div>
+
+                <div>
+                    {{ batar.lengd_bat|decimal_comma }} m.
+                    {% if batar.br_tonn %}
+                        | {{ batar.br_tonn|decimal_comma }} bt.
+                    {% endif %}
+                </div>
+
+                <div class="boat-price">
+                    {{ batar.verd_bat|format_number|default:"Tilboð!" }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </a>
+    {% endfor %}
+</div>
+
+<div class="center-block">
+    <a href="{% url 'baturlisti_sida' %}" class="more-button">
+        Skoða alla báta
+    </a>
+</div>
+
 {% endblock %}
+
 
 {% block content2 %}
-{% if bunadur_list %} 
-<h3 align='center'>Búnaður:</h3>
-<table class="updated-compact-table">
-    <tr>
-    {% for bunadur in bunadur_list %}        
-    <td class="clickable-cell">
-        <table>
-                <tr>
-                    <th rowspan="5"><img src="{{ bunadur.lmynd.url }}"></th>
-                </tr>
-                <tr>
-                    <td><a href='{% url 'bunadurlysing_sida' bunadur.slug %}' class="table-link">{{ bunadur.nafn }}</a></td>
-                </tr>
-                <tr>
-                    <td>{{ bunadur.tegundbun }}</td>
-                </tr>
-                <tr>
-                    <td>{{ bunadur.stadsetn }}</td>
-                </tr>
-                <tr>
-                    <td>{{ bunadur.verd_bun|format_number|default:'Tilboð!' }}</td>
-                </tr>
-        </table>
-    </td>
+
+{% if bunadur_list %}
+
+<h2 class="section-title equipment-title">
+    Nýjasti búnaður
+</h2>
+
+<div class="latest-boats-grid">
+    {% for bunadur in bunadur_list %}
+    <a href="{% url 'bunadurlysing_sida' bunadur.slug %}"
+       class="boat-card-link">
+
+        <div class="boat-card">
+
+            <img src="{{ bunadur.lmynd.url }}"
+                 alt="{{ bunadur.nafn }}"
+                 class="table-image img-responsive">
+
+            <div class="boat-card-content">
+
+                <span class="table-link">
+                    {{ bunadur.nafn }}
+                </span>
+
+                <div>
+                    {{ bunadur.tegundbun }}
+                </div>
+
+                <div>
+                    {{ bunadur.stadsetn }}
+                </div>
+
+                <div class="boat-price">
+                    {{ bunadur.verd_bun|format_number|default:"Tilboð!" }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </a>
     {% endfor %}
-    </tr>
-    <tr><td><a href='{% url 'bunadurlisti_sida' %}' class="table-link"> .. meira ..</a></td></tr>
-</table>
-{% else %}
+</div>
+
+<div class="center-block">
+    <a href="{% url 'bunadurlisti_sida' %}" class="more-button">
+        Skoða allan búnað
+    </a>
+</div>
 
 {% endif %}
+
 {% endblock %}
 
+
 {% block content3 %}
-{% if aflaheim_list %} 
-<h3 align='center'>Aflaheimildir:</h3>
-<table class="updated-compact-table">
-    <tr>
-    {% for aflaheim in aflaheim_list %}       
-    <td class="clickable-cell">
-        <table>
-                <tr>
-                    <th rowspan="5"><img src="{{ aflaheim.lmynd.url }}"></th>
-                    <td><a href='{% url 'aflaheimlysing_sida' aflaheim.slug %}'>{{ aflaheim.nafn }}</a></td>
-                </tr>
-                <tr>
-                    <td>{{ aflaheim.tegundaflah }}</td>
-                </tr>
-                <tr>
-                    <td>{{ aflaheim.tegsjavaraf }}</td>
-                </tr>
-                <tr>
-                    <td>{{ aflaheim.verdsamt|format_number|default:'Tilboð!' }}</td>
-                </tr>
-        </table>
-    </td>
+
+{% if aflaheim_list %}
+
+<h2 class="section-title quota-title">
+    Nýjustu aflaheimildir
+</h2>
+
+<div class="latest-boats-grid">
+
+    {% for aflaheim in aflaheim_list %}
+
+    <a href="{{ aflaheim.get_absolute_url }}"
+        class="boat-card-link">
+
+        <div class="boat-card">
+
+            <img src="{{ aflaheim.lmynd.url }}"
+                 alt="{{ aflaheim.nafn }}"
+                 class="table-image img-responsive">
+
+            <div class="boat-card-content">
+
+                <span class="table-link">
+                    {{ aflaheim.nafn }}
+                </span>
+
+                <div>
+                    {{ aflaheim.tegundaflah }}
+                </div>
+
+                <div>
+                    {{ aflaheim.tegsjavaraf }}
+                </div>
+
+                <div class="boat-price">
+                    {{ aflaheim.verdsamt|format_number|default:"Tilboð!" }}
+                </div>
+
+            </div>
+
+        </div>
+
+    </a>
+
     {% endfor %}
-    </tr>
-    <tr><td><a href='{% url 'aflaheimlisti_sida' %}' class="table-link"> .. meira ..</a></td></tr>
-</table>
-{% else %}
+
+</div>
+
+<div class="center-block">
+    <a href="{% url 'aflaheimlisti_sida' %}"
+       class="more-button">
+
+        Skoða allar aflaheimildir
+
+    </a>
+</div>
 
 {% endif %}
+
 {% endblock %}

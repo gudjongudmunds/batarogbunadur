@@ -3,63 +3,158 @@
 {% load custom_filters %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
+Þetta er síða fyrir Báta og búnað skipasölu.
 Hér er listi yfir aflaheimildir sem eru til sölu hjá okkur.
-á þorski, ýsu, ufsa, steinbít, grásleppu, kolmuna, og fleira til sölu hjá okkur.  
-Bæði aflamark, krókaaflamark, aflahlutdeild og krókaaflahlutdeild.
 {% endblock %}
 
 {% block title %}
-    Söluskrá fyrir aflaheimildir
+Söluskrá aflaheimilda
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Söluskrá aflaheimildir</h1>
-{% if object_list %}
-    <table class="compact-table-aflah">
-        <thead>
-            <tr>
-            <td></td>
-            <td><a href="?order_by=tegundaflah{% if request.GET.order_by == 'tegundaflah' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Aflaheimildir</a></td>
-            <td><a href="?order_by=tegsjavaraf{% if request.GET.order_by == 'tegsjavaraf' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Tegund</a></td>
-            <td><a href="?order_by=magn_aflmark{% if request.GET.order_by == 'magn_aflmark' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Magn (tonn)</a></td>
-            <td><a href="?order_by=verdsamt{% if request.GET.order_by == 'verdsamt' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Verð samt.(ISK)</a></td>
-            <td><a href="?order_by=verdptonn{% if request.GET.order_by == 'verdptonn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Verð per tonn (ISK)</a></td>
-            </tr>
-        </thead>
-        <tbody>
-        {% for afl in object_list %}
-        <tr class="clickable-row" data-href="{% url 'aflaheimlysing_sida' afl.slug %}">
-            <td><img src="{{ afl.lmynd.url }}" class="table-image img-responsive"></td>
-            <td><a href='{% url 'aflaheimlysing_sida' afl.slug %}' class="detail-link">{{ afl.tegundaflah }}</a></td>
-            <td>{{ afl.tegsjavaraf }}</td>
-            <td>{{ afl.magn_aflmark }} t.</td>
-            <td>{{ afl.verdsamt|format_number|default:'Tilboð!' }}</td>
-            <td>{{ afl.verdptonn|format_number|default:'' }}</td>
-        </tr>
-        {% endfor %}
-        </tbody>
-    </table> 
-{% else %}
+
+<h1 class="quota-title" style="text-align:center;">
+    Söluskrá aflaheimilda
+</h1>
+
+<p style="text-align:center;">
+    Aflamark, krókaaflamark, aflahlutdeild og grásleppuleyfi til sölu.
+</p>
+
+<table class="search-table">
+    <tr>
+        <td>
+
+            <form method="GET" action="">
+
+                <select name="tegund">
+
+                    <option value="">
+                        Allar aflaheimildir
+                    </option>
+
+                    <option value="Aflahlutdeild"
+                        {% if request.GET.tegund == 'Aflahlutdeild' %}
+                            selected
+                        {% endif %}>
+                        Aflahlutdeild
+                    </option>
+
+                    <option value="Aflamark"
+                        {% if request.GET.tegund == 'Aflamark' %}
+                            selected
+                        {% endif %}>
+                        Aflamark
+                    </option>
+
+                    <option value="Grásleppuleyfi"
+                        {% if request.GET.tegund == 'Grásleppuleyfi' %}
+                            selected
+                        {% endif %}>
+                        Grásleppuleyfi
+                    </option>
+
+                </select>
+
+                <button type="submit">
+                    Sía
+                </button>
+
+            </form>
+
+        </td>
+    </tr>
+</table>
+
+{% if aflaheimildir %}
+
 <table class="compact-table-aflah">
+
     <thead>
         <tr>
             <td></td>
-            <td><a href="?order_by=tegundaflah{% if request.GET.order_by == 'tegundaflah' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Aflaheimildir</a></td>
-            <td><a href="?order_by=tegsjavaraf{% if request.GET.order_by == 'tegsjavaraf' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Tegund</a></td>
-            <td><a href="?order_by=magn_aflmark{% if request.GET.order_by == 'magn_aflmark' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Magn (tonn)</a></td>
-            <td><a href="?order_by=verdsamt{% if request.GET.order_by == 'verdsamt' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Verð samt.(ISK)</a></td>
-            <td><a href="?order_by=verdptonn{% if request.GET.order_by == 'verdptonn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Verð per tonn (ISK)</a></td>
-            </tr>
+            <td>Tegund aflaheimildar</td>
+            <td>Tegund sjávarafurða</td>
+            <td>Magn/stærð</td>
+            <td>Verð</td>
+        </tr>
     </thead>
-    <tr><td><h4>Engar aflaheimildir á söluskrá sem stendur!</h4></td></tr>
+
+    <tbody>
+
+    {% for afl in aflaheimildir %}
+
+        <tr class="clickable-row"
+            data-href="{% url afl.detail_url_name afl.slug %}">
+
+            <td>
+                {% if afl.lmynd %}
+                <img
+                    src="{{ afl.lmynd.url }}"
+                    alt="{{ afl.tegund }}"
+                    class="table-image img-responsive">
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{% url afl.detail_url_name afl.slug %}"
+                   class="detail-link">
+
+                    {{ afl.tegund }}
+
+                </a>
+            </td>
+
+            <td>
+                {{ afl.tegsjavaraf }}
+            </td>
+
+            <td>
+                {{ afl.magn_birting }}
+            </td>
+
+            <td>
+                {{ afl.aaetl_samt_verd|millions|default:"Tilboð!" }} millj.
+            </td>
+
+        </tr>
+
+    {% endfor %}
+
+    </tbody>
+
 </table>
+
+{% else %}
+
+<table class="compact-table-aflah">
+
+    <thead>
+        <tr>
+            <td></td>
+            <td>Tegund aflaheimildar</td>
+            <td>Tegund sjávarafurða</td>
+            <td>Magn</td>
+            <td>Áætlað verð</td>
+        </tr>
+    </thead>
+
+    <tbody>
+        <tr>
+            <td colspan="5" style="text-align:center;">
+                <h4>
+                    Engar aflaheimildir eru á söluskrá sem stendur.
+                </h4>
+            </td>
+        </tr>
+    </tbody>
+
+</table>
+
 {% endif %}
+
 <script src="{% static 'scripts/js.js' %}"></script>
+
 {% endblock %}
 
 {% block content2 %}

@@ -5,9 +5,15 @@ from django.views import View
 from django.views.generic.edit import CreateView
 from batar.models import Batar
 from bunadur.models import Bunadur
-from aflaheimildir.models import Aflaheim
+from aflaheimildir.models import (
+    Aflhlutdeild,
+    Aflamark,
+    Grasleyfi,
+)
 from .models import Fyrirspurn
 from .forms import FyrirspurnForm
+
+from itertools import chain
 
 
 class FyrirspurnView(CreateView):
@@ -25,9 +31,29 @@ class IndexView(TemplateView):
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        # Filter and retrieve data from each model where birta=True
-        context['batar_list'] = Batar.objects.filter(birta=True).order_by('-nyskr_dags')[:2]
-        context['bunadur_list'] = Bunadur.objects.filter(birta=True).order_by('-nyskr_dags')[:2]
-        context['aflaheim_list'] = Aflaheim.objects.filter(birta=True).order_by('-nyskr_dags')[:2]
-        return context
 
+        context['batar_list'] = (
+            Batar.objects
+            .filter(birta=True)
+            .order_by('-nyskr_dags')[:2]
+        )
+
+        context['bunadur_list'] = (
+            Bunadur.objects
+            .filter(birta=True)
+            .order_by('-nyskr_dags')[:2]
+        )
+
+        aflaheim_list = sorted(
+            chain(
+                Aflhlutdeild.objects.filter(birta=True),
+                Aflamark.objects.filter(birta=True),
+                Grasleyfi.objects.filter(birta=True),
+            ),
+            key=lambda x: x.nyskr_dags,
+            reverse=True
+        )
+
+        context['aflaheim_list'] = aflaheim_list[:3]
+
+        return context

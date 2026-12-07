@@ -15,3 +15,4 @@ class PageVisitAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Fyrirspurn, FyrirspurnAdmin)
+

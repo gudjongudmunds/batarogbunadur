@@ -2,25 +2,55 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Takk fyrir síða.
+Þakka þér fyrir fyrirspurnina til Báta og búnaðar.
+Við höfum móttekið skilaboðin þín og svörum eins fljótt og kostur er.
 {% endblock %}
 
 {% block title %}
 Takk fyrir fyrirspurnina
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
-<h1 align='center'>Takk fyrir fyrirspurnina!</h1>
-    <table class="short-table">
-    <tr>
-        <td><h4>Við svörum við fyrsta tækifæri.</h4></td>
-    </tr>
-</table>
+
+<div class="thankyou-container">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1 class="boat-title">
+            Takk fyrir fyrirspurnina!
+        </h1>
+
+        <p class="thankyou-text">
+            Við höfum móttekið fyrirspurnina þína og munum svara 
+            í gegnum tölvupóst eins fljótt og auðið er.
+        </p>
+
+        <div class="action-buttons">
+
+            <a href="{% url 'index_sida' %}"
+               class="action-btn">
+
+                Á forsíðu
+
+            </a>
+
+            <a href="{% url 'fyrirspurn_sida' %}"
+               class="action-btn secondary-btn">
+
+                Senda aðra fyrirspurn
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
 
 {% block content2 %}

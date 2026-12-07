@@ -16,9 +16,11 @@ class Gjaldskra(models.Model):
     tho_kaup_bun= models.IntegerField(blank=True, null=True)
     tho_vheim_alms= models.DecimalField(max_digits=8, decimal_places=5)
     tho_vheim_lagm= models.IntegerField()
+    tho_vheim_kaup_alms= models.DecimalField(max_digits=8, decimal_places=5)
     tho_kaup_vheim= models.IntegerField(blank=True, null=True)
     tho_ft= models.DecimalField(max_digits=8, decimal_places=5)
     tho_ft_lagm= models.IntegerField()
+    tho_ft_fkselj= models.IntegerField()
     tho_ft_kaup= models.IntegerField(blank=True, null=True)
     timav_fast= models.IntegerField()
         

@@ -2,27 +2,40 @@
 {% load static %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
-Hér er hægt að skrá fyrirspurn um bát sem er á söluskrá hjá okkur.
+Þetta er síða fyrir Báta og búnað skipasölu.
+Hér er hægt að senda fyrirspurn um bát sem er á söluskrá hjá okkur.
 {% endblock %}
 
 {% block title %}
 Fyrirspurn um {{ form.boat_name.value }}
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
-{% endblock %}
-   
 {% block content1 %}
+
 <div class="form-container">
-    <h3>Fyrirspurn um {{ form.boat_name.value }}</h3>
-    <form method='POST'>
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type='submit'>Send</button>
-</form>
+
+    <h2 class="boat-title" style="text-align:center;">
+        Fyrirspurn um {{ form.boat_name.value }}
+    </h2>
+
+    <p style="text-align:center;">
+        Sendu okkur fyrirspurn og við svörum í gegnum tölvupóst eins fljótt og auðið er.
+    </p>
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            Senda fyrirspurn
+        </button>
+
+    </form>
+
 </div>
+
 {% endblock %}
 
 {% block content2 %}

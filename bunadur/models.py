@@ -1,7 +1,20 @@
 from django.db import models
 from django.utils.text import slugify
 from batar.models import Stadsetning, Svaedi, Att
+from django.core.validators import RegexValidator
 import os
+
+
+kt_validator = RegexValidator(
+    regex=r'^\d{6}-\d{4}$',
+    message='Kennitala verður að vera á forminu 141270-4279'
+)
+
+simi_validator = RegexValidator(
+    regex=r'^\+?[0-9 ]{7,15}$',
+    message='Sláðu inn gilt símanúmer'
+)
+
 
 def dynamic_upload_path_bun(instance, filename):
     # You can use any attribute of your model to create the folder name
@@ -30,7 +43,7 @@ class Bunadur(models.Model):
     verd_bun= models.IntegerField(null=True, blank=True)
     tengil_nafn= models.CharField(null=True, blank=True, max_length=100)
     tengil_tp= models.EmailField(null=True, blank=True)
-    tengil_simi= models.CharField(null=True, blank=True, max_length=14)
+    tengil_simi= models.CharField(max_length=20,validators=[simi_validator],null=True,blank=True)
     notes= models.TextField(null=True, blank=True)
     att= models.ForeignKey(Att, on_delete=models.CASCADE, null=True, blank=True)
     lmynd= models.ImageField(upload_to=dynamic_upload_path_bun, null=True, blank=True)
@@ -56,7 +69,7 @@ class BunadurFyrirspurn(models.Model):
     nafn = models.CharField(max_length=30, null=True, blank=True)
     tengil_nafn= models.CharField(null=True, blank=True, max_length=100)
     tengil_tp= models.EmailField(null=True, blank=True)
-    tengil_simi= models.CharField(max_length=20, null=True, blank=True)
+    tengil_simi= models.CharField(max_length=20,validators=[simi_validator],null=True,blank=True)
     fyrirspurn = models.TextField(null=True, blank=True)
     svarad = models.DateField(null=True, blank=True)
     

@@ -2,18 +2,59 @@
 {% load static %}
 
 {% block title %}
-Við fundum ekki síðuna sem þú baðst um!
+Við fundum ekki síðuna
 {% endblock %}
 
-{% block css_files %}
-<link rel="stylesheet" href="{% static 'bobstyle.css' %}">
+{% block meta_description %}
+Síðan sem þú leitaðir að fannst ekki hjá Báta og búnaði ehf.
 {% endblock %}
-   
+
 {% block content1 %}
-<h3>Afsakið!</h3>
-<table>
-    <tr><td><h3>Afsakið, en við fundum ekki síðuna sem þú leitar að!</h3></td></tr>
-</table> 
+
+<div class="thankyou-container">
+
+    <div class="thankyou-card">
+
+        <div class="success-icon" style="background:#c62828;">
+            !
+        </div>
+
+        <h1 class="boat-title" style="text-align:center;">
+            404 - Síðan fannst ekki
+        </h1>
+
+        <p class="thankyou-text">
+            Afsakið, en síðan sem þú ert að leita að er ekki til
+            eða slóðin var slegin inn rangt.
+        </p>
+
+        <p class="thankyou-text">
+            Þú getur farið aftur á forsíðuna eða skoðað þær eignir
+            sem eru á söluskrá hjá okkur.
+        </p>
+
+        <div class="action-buttons">
+
+            <a href="{% url 'index_sida' %}"
+               class="action-btn">
+
+                Á forsíðu
+
+            </a>
+
+            <a href="{% url 'baturlisti_sida' %}"
+               class="action-btn secondary-btn">
+
+                Skoða báta
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
 {% endblock %}
 
 {% block content2 %}

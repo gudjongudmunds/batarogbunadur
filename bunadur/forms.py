@@ -39,7 +39,6 @@ class BunadurskraningForm(forms.ModelForm):
     class Meta:
         model = Bunadur
         fields = ['nafn', 
-                  'tegundbun',
                   'lys_selj', 
                   'tengil_nafn', 
                   'tengil_tp', 
@@ -51,17 +50,36 @@ class BunadurskraningForm(forms.ModelForm):
                   'mynd5',
                   'mynd6'
                   ]
+        widgets = {
+            'mynd1': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            'mynd2': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            'mynd3': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            'mynd4': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            'mynd5': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            'mynd6': forms.ClearableFileInput(
+            attrs={'class': 'image-upload'}
+            ),
+            }
         labels = { 
             'nafn':'Nafn á búnaði',
-            'tegundbun':'Tegund',
             'lys_selj':'Lýsing á búnaði',
             'tengil_nafn':'Nafn tengiliðs',
             'tengil_tp':'Tölvupóstur tengiliðs',
             'tengil_simi':'Sími tengiliðs',
-            'mynd1':'Tengdu mynd nr. 1',
+            'mynd1':'Tengdu mynd nr. 1 (hægt að senda allt að sex myndir)',
             'mynd2':'Tengdu mynd nr. 2',
             'mynd3':'Tengdu mynd nr. 3',
             'mynd4':'Tengdu mynd nr. 4',
             'mynd5':'Tengdu mynd nr. 5',
-            'mynd6':'Tengdu mynd nr. 6'
+            'mynd6':'Tengdu mynd nr. 6 (síðasta myndin)'
             }
