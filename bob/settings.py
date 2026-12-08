@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'bunadur',
     'gjaldskra',
     'umokkur',
+    'ordasafn',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -75,6 +76,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'ordasafn.context_processors.ord_dagsins',
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',

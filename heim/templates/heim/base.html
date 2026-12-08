@@ -211,6 +211,19 @@
 
 </header>
 
+{% if ord_dagsins %}
+<div class="word-of-day">
+    <details>
+        <summary>
+            📖 Orð dagsins:
+            <strong>{{ ord_dagsins.ord }}</strong>
+        </summary>
+
+        <p>{{ ord_dagsins.skyring }}</p>
+    </details>
+</div>
+{% endif %}
+
 <main class="main-content">
 
     {% block content1 %}
@@ -233,9 +246,7 @@
     <br>
 
     Guðjón Guðmundsson |
-    Löggiltur fasteigna-, fyrirtækja- og skipasali
-
-    <br>
+    Löggiltur fasteigna-, fyrirtækja- og skipasali | 
 
     <a href="mailto:skip@batarogbunadur.is">
         skip@batarogbunadur.is
