@@ -666,17 +666,6 @@ a {
     gap: 8px;
 }
 
-.quick-links-buttons a {
-    display: inline-block;
-    white-space: nowrap;
-}
-
-.quick-links-buttons a:hover {
-    background: var(--accent);
-    color: white;
-    border-color: var(--accent);
-}
-
 /* ========================================= */
 /* NAVIGATION */
 /* ========================================= */
