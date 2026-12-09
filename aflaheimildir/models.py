@@ -58,26 +58,19 @@ class Aflhlutdeild(models.Model):
     blank=True,
     db_index=True,
 )
-
+    
     def save(self, *args, **kwargs):
-
         super().save(*args, **kwargs)
 
-        if not self.slug:
+        if self.tegsjavaraf and self.magn_sid_uthl is not None:
 
-            fisktegund = (
-                self.tegsjavaraf.tegundsjavaraf
-                if self.tegsjavaraf else ""
+            new_slug = slugify(
+            f"aflahlutdeild-{self.tegsjavaraf.tegundsjavaraf}-{self.magn_sid_uthl}-{self.pk}"
             )
 
-            magn = self.magn_sid_uthl or ""
-
-            self.slug = slugify(
-                f"aflahlutdeild-{fisktegund}-{magn}-{self.pk}"
-            )
-
-            super().save(update_fields=["slug"])
-
+            if self.slug != new_slug:
+                self.slug = new_slug
+                super().save(update_fields=["slug"])
 
     def __str__(self):
         return f"{self.tegsjavaraf} - {self.afl_hlutd}"
@@ -140,23 +133,17 @@ class Aflamark(models.Model):
 )
 
     def save(self, *args, **kwargs):
-
         super().save(*args, **kwargs)
 
-        if not self.slug:
+        if self.tegsjavaraf and self.magn_aflmark is not None:
 
-            fisktegund = (
-                self.tegsjavaraf.tegundsjavaraf
-                if self.tegsjavaraf else ""
+            new_slug = slugify(
+                f"aflamark-{self.tegsjavaraf.tegundsjavaraf}-{self.magn_aflmark}kg-{self.pk}"
             )
 
-            magn = self.magn_aflmark or ""
-
-            self.slug = slugify(
-                f"aflamark-{fisktegund}-{magn}kg-{self.pk}"
-            )
-
-            super().save(update_fields=["slug"])
+            if self.slug != new_slug:
+                self.slug = new_slug
+                super().save(update_fields=["slug"])
 
     def __str__(self):
         return f"{self.tegsjavaraf} - {self.magn_aflmark}"
@@ -214,19 +201,19 @@ class Grasleyfi(models.Model):
     blank=True,
     db_index=True,
 )
-
+    
     def save(self, *args, **kwargs):
         super().save(*args, **kwargs)
 
-        if not self.slug:
+        if self.grslbrt is not None:
 
-            bruttotonn = self.grslbrt or ""
-
-            self.slug = slugify(
-                f"grasleyfi-{bruttotonn}bt-{self.pk}"
+            new_slug = slugify(
+                f"grasleyfi-{self.grslbrt}bt-{self.pk}"
             )
 
-            super().save(update_fields=['slug'])
+            if self.slug != new_slug:
+                self.slug = new_slug
+                super().save(update_fields=["slug"])
 
     def __str__(self):
         return f"Grásleppuleyfi {self.grslnr}"

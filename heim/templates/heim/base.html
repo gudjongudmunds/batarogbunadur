@@ -77,6 +77,10 @@
 
 {% include 'includes/_cookie_notice.html' %}
 
+<div class="testing-banner">
+    🚧 ÞESSI SÍÐA ER Í VINNSLU! | Efni hér á síðunni er eingöngu til prufu og endurspeglar ekki raunverulegar upplýsingar. 🚧
+</div>
+
 <div class="top-header">
     <div class="header-content">
 
@@ -200,8 +204,12 @@
 <div id="feedback-modal" class="feedback-modal">
 
     <div class="feedback-content">
+        <button id="close-feedback" class="close-feedback">
+        ×
+        </button>
 
         <h3>Hvernig líkar þér nýja heimasíðan?</h3>
+        <h5>Smelltu á stjörnur og skráðu umsögn ef þú hefur tíma</h5>
 
         <div class="stars">
             <span data-value="1">★</span>
