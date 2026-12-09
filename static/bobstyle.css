@@ -555,7 +555,7 @@ a.table-link {
     --primary-dark:#081726;
     --accent:#c7a256;
 
-    --background:#f4f6f8;
+    --background:#ffffff;
     --white:#ffffff;
     --text:#1d1d1d;
 }
@@ -648,22 +648,23 @@ a {
 
 .quick-links {
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    justify-content: center;
-    gap: 15px;
+    width: 100%;
 }
 
-
-.quick-links strong {
-    display: block;
-    margin-bottom: 8px;
-    color: var(--primary);
-}
-
-.quick-links-buttons {
+.quick-links-left {
     display: flex;
-    flex-wrap: nowrap;
-    gap: 8px;
+    align-items: center;
+    gap: 10px;
+}
+
+.quick-links-left strong {
+    margin-right: 8px;
+}
+
+.quick-links-right {
+    margin-left: auto;
 }
 
 /* ========================================= */
@@ -1712,4 +1713,73 @@ h3 {
 
 .word-of-day p {
     margin-top: 10px;
+}
+
+@media (max-width: 768px) {
+
+    .quick-links {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .quick-links-left {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .quick-links-right {
+        margin-left: 0;
+    }
+
+    .contact-button {
+        width: 100%;
+        max-width: 220px;
+    }
+}
+
+.feedback-modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    z-index:9999;
+}
+
+.feedback-content {
+    background:white;
+    max-width:500px;
+    margin:12% auto;
+    padding:25px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 0 25px rgba(0,0,0,0.3);
+}
+
+.stars {
+    font-size:36px;
+    color:#ccc;
+    cursor:pointer;
+    margin:15px 0;
+}
+
+.stars span.selected {
+    color:gold;
+}
+
+#feedback-comment {
+    width:100%;
+    min-height:100px;
+    padding:10px;
+    margin-top:10px;
+    margin-bottom:15px;
+}
+
+#send-feedback {
+    background:#0077cc;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
 }

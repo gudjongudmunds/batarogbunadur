@@ -21,6 +21,7 @@
           href="{% static 'bobstyle.css' %}">
 
     <script src="{% static 'js/form_script.js' %}" defer></script>
+    <script src="{% static 'js/feedback.js' %}" defer></script>
 
     <script>
 
@@ -78,137 +79,91 @@
 
 <div class="top-header">
     <div class="header-content">
-        <div class="left-panel">
-            <div class="quick-links">
 
-                <strong>Skrá eign</strong>
+        <div class="quick-links">
 
-                <div class="quick-links-buttons">
+            <div class="quick-links-left">
+                <strong>Skráðu á söluskrá: </strong>
 
-                    <a href="{% url 'bataskraning_sida' %}">
-                        Bát
-                    </a>
+                <a href="{% url 'bataskraning_sida' %}">
+                    Bát
+                </a>
 
-                    <a href="{% url 'bunadurskraning_sida' %}">
-                        Búnað
-                    </a>
+                <a href="{% url 'bunadurskraning_sida' %}">
+                    Búnað
+                </a>
 
-                    <a href="{% url 'aflaheimskraning_sida' %}">
-                        Aflaheimildir
-                    </a>
-
-                    <a href="{% url 'fyrirspurn_sida' %}" class="contact-button">
-                        Hafðu samband
-                    </a>
-
-                </div>
-
+                <a href="{% url 'aflaheimskraning_sida' %}">
+                    Aflaheimildir
+                </a>
             </div>
+
+            <div class="quick-links-right">
+                <a href="{% url 'fyrirspurn_sida' %}" class="contact-button">
+                    Hafðu samband
+                </a>
+            </div>
+
         </div>
+
     </div>
 </div>
 
-        <div class="logo-panel">
+<div class="logo-panel">
+    <a href="{% url 'index_sida' %}">
+        <img
+            src="{% static 'images/lg_bob_vefur.jpg' %}"
+            alt="Bátar og búnaður ehf."
+            class="site-logo">
+    </a>
+</div>
 
-            <a href="{% url 'index_sida' %}">
-
-                <img
-                    src="{% static 'images/lg_bob_vefur.jpg' %}"
-                    alt="Bátar og búnaður ehf."
-                    class="site-logo">
-
-            </a>
-
-        </div>
-
-        <div class="contact-panel">
-        📞 562 2551
-         &nbsp; | &nbsp;
-        ✉️ <a href="mailto:skip@batarogbunadur.is">
-            skip@batarogbunadur.is
-            </a>
-        </div>
-
-    </div>
-
+<div class="contact-panel">
+    📞 562 2551
+    &nbsp; | &nbsp;
+    ✉️ <a href="mailto:skip@batarogbunadur.is">
+        skip@batarogbunadur.is
+    </a>
 </div>
 
 <header class="main-nav">
-
     <div class="main-nav-inner">
 
         <div class="nav-left">
-
             <a href="{% url 'baturlisti_sida' %}"
                class="{% if '/batar/' in request.path %}active{% endif %}">
-
                 Bátar
-
             </a>
 
             <a href="{% url 'bunadurlisti_sida' %}"
                class="{% if '/bunadur/' in request.path %}active{% endif %}">
-
                 Búnaður
-
             </a>
 
             <a href="{% url 'aflaheimlisti_sida' %}"
                class="{% if '/aflaheimildir/' in request.path %}active{% endif %}">
-
                 Aflaheimildir
-
             </a>
-
-        </div>
-
-        <div class="nav-buttons">
-
-            <button
-                onclick="goBack()"
-                class="nav-button button-green">
-
-                Bakborði
-
-            </button>
-
-            <button
-                onclick="goForward()"
-                class="nav-button button-blue">
-
-                Stjórnborði
-
-            </button>
-
         </div>
 
         <div class="nav-right">
-
             <a href="{% url 'gjaldskra_sida' %}"
                class="{% if '/gjaldskra/' in request.path %}active{% endif %}">
-
                 Gjaldskrá
-
             </a>
 
             <a href="{% url 'umokkur_sida' %}"
                class="{% if '/umokkur/' in request.path %}active{% endif %}">
-
                 Um okkur
-
             </a>
 
             <a href="{% url 'index_sida' %}"
                class="{% if request.path == '/' %}active{% endif %}">
-
                 Heim
-
             </a>
-
         </div>
 
     </div>
-
 </header>
 
 {% if ord_dagsins %}
@@ -218,47 +173,55 @@
             📖 Orð dagsins:
             <strong>{{ ord_dagsins.ord }}</strong>
         </summary>
-
         <p>{{ ord_dagsins.skyring }}</p>
     </details>
 </div>
 {% endif %}
 
 <main class="main-content">
-
-    {% block content1 %}
-    {% endblock %}
-
-    {% block content2 %}
-    {% endblock %}
-
-    {% block content3 %}
-    {% endblock %}
-
+    {% block content1 %}{% endblock %}
+    {% block content2 %}{% endblock %}
+    {% block content3 %}{% endblock %}
 </main>
 
 <footer class="footer">
-
-    <strong>
-        Bátar og búnaður ehf.
-    </strong>
-
-    <br>
-
+    <strong>Bátar og búnaður ehf.</strong> |
     Guðjón Guðmundsson |
-    Löggiltur fasteigna-, fyrirtækja- og skipasali | 
-
+    Löggiltur fasteigna-, fyrirtækja- og skipasali |
     <a href="mailto:skip@batarogbunadur.is">
         skip@batarogbunadur.is
     </a>
-
     |
-
     <a href="{% url 'index_sida' %}">
         batarogbunadur.is
     </a>
-
 </footer>
 
+<div id="feedback-modal" class="feedback-modal">
+
+    <div class="feedback-content">
+
+        <h3>Hvernig líkar þér nýja heimasíðan?</h3>
+
+        <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+        </div>
+
+        <textarea
+            id="feedback-comment"
+            placeholder="Athugasemd (valfrjálst)">
+        </textarea>
+
+        <button id="send-feedback">
+            Senda umsögn
+        </button>
+
+    </div>
+
+</div>
 </body>
 </html>

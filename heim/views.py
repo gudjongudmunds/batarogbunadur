@@ -15,6 +15,20 @@ from .forms import FyrirspurnForm
 
 from itertools import chain
 
+from django.http import JsonResponse
+from .forms import VefUmsognForm
+
+
+def vista_umsogn(request):
+    if request.method == "POST":
+        form = VefUmsognForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return JsonResponse({"success": True})
+
+    return JsonResponse({"success": False})
+
 
 class FyrirspurnView(CreateView):
     model = Fyrirspurn
