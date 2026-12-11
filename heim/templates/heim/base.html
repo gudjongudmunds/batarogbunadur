@@ -22,6 +22,7 @@
 
     <script src="{% static 'js/form_script.js' %}" defer></script>
     <script src="{% static 'js/feedback.js' %}" defer></script>
+    <script src="{% static 'js/announcement.js' %}" defer></script>
 
     <script>
 
@@ -81,6 +82,29 @@
     🚧 ÞESSI SÍÐA ER Í VINNSLU! | Efni hér á síðunni er eingöngu til prufu og endurspeglar ekki raunverulegar upplýsingar. 🚧
 </div>
 
+{% if announcement %}
+<div id="announcement-box"
+     class="announcement-box"
+     data-announcement-id="{{ announcement.id }}">
+
+    <button id="close-announcement"
+            class="announcement-close">
+        ×
+    </button>
+
+    {% if announcement.image %}
+        <img src="{{ announcement.image.url }}"
+             alt="{{ announcement.title }}"
+             class="announcement-image">
+    {% endif %}
+
+    <h2>{{ announcement.title }}</h2>
+
+    <p>{{ announcement.message|linebreaks }}</p>
+
+</div>
+{% endif %}
+
 <div class="top-header">
     <div class="header-content">
 
@@ -134,20 +158,26 @@
     <div class="main-nav-inner">
 
         <div class="nav-left">
+            {% if has_batar %}
             <a href="{% url 'baturlisti_sida' %}"
-               class="{% if '/batar/' in request.path %}active{% endif %}">
-                Bátar
+            class="{% if '/batar/' in request.path %}active{% endif %}">
+            Bátar
             </a>
+            {% endif %}
 
+            {% if has_bunadur %}
             <a href="{% url 'bunadurlisti_sida' %}"
-               class="{% if '/bunadur/' in request.path %}active{% endif %}">
-                Búnaður
+            class="{% if '/bunadur/' in request.path %}active{% endif %}">
+            Búnaður
             </a>
+            {% endif %}
 
+            {% if has_aflaheimildir %}
             <a href="{% url 'aflaheimlisti_sida' %}"
-               class="{% if '/aflaheimildir/' in request.path %}active{% endif %}">
-                Aflaheimildir
+            class="{% if '/aflaheimildir/' in request.path %}active{% endif %}">
+            Aflaheimildir
             </a>
+            {% endif %}
         </div>
 
         <div class="nav-right">

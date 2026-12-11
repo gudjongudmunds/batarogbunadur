@@ -2,7 +2,40 @@
 
 from django.db import models
 
-from django.db import models
+
+
+class Announcement(models.Model):
+    title = models.CharField(
+        max_length=200,
+        verbose_name="Fyrirsögn"
+    )
+
+    image = models.ImageField(
+        upload_to="announcements/",
+        blank=True,
+        null=True,
+        verbose_name="Mynd"
+    )
+
+    message = models.TextField(
+        verbose_name="Tilkynning"
+    )
+
+    published = models.BooleanField(
+        default=False,
+        verbose_name="Birta"
+    )
+
+    created = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    class Meta:
+        verbose_name = "Tilkynning"
+        verbose_name_plural = "Tilkynningar"
+
+    def __str__(self):
+        return self.title
 
 
 class VefUmsogn(models.Model):

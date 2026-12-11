@@ -76,6 +76,8 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'heim.context_processors.announcement',
+                'heim.context_processors.menu_items',
                 'ordasafn.context_processors.ord_dagsins',
                 'django.template.context_processors.debug',
                 'django.template.context_processors.request',

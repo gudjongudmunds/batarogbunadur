@@ -5,6 +5,20 @@ from .models import PageVisit
 # Register your models here.
 from .models import VefUmsogn
 
+from .models import Announcement
+
+@admin.register(Announcement)
+class AnnouncementAdmin(admin.ModelAdmin):
+    list_display = (
+        "title",
+        "published",
+        "created",
+    )
+
+    list_filter = (
+        "published",
+    )
+
 admin.site.register(VefUmsogn)
 
 class FyrirspurnAdmin(admin.ModelAdmin):

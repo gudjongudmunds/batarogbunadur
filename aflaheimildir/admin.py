@@ -11,12 +11,11 @@ from .models import (
 
 @admin.register(Aflhlutdeild)
 class AflhlutdeildAdmin(admin.ModelAdmin):
-
     list_display = (
+        'slug',
         'teg_hlutd',
         'tegsjavaraf',
         'tengil_nafn',
-        'tengil_simi',
         'birta',
     )
 
@@ -29,13 +28,11 @@ class AflhlutdeildAdmin(admin.ModelAdmin):
 
 @admin.register(Aflamark)
 class AflamarkAdmin(admin.ModelAdmin):
-
     list_display = (
+        'slug',
         'teg_amark',
         'tegsjavaraf',
-        'magn_aflmark',
         'tengil_nafn',
-        'tengil_simi',
         'birta',
     )
 
@@ -47,10 +44,10 @@ class AflamarkAdmin(admin.ModelAdmin):
 
 @admin.register(Grasleyfi)
 class GrasleyfiAdmin(admin.ModelAdmin):
-
     list_display = (
+        'slug',
         'tegsjavaraf',
-        'grslnr',
+        'tengil_nafn',
         'aaetl_samt_verd',
         'birta',
     )
