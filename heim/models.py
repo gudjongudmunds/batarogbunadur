@@ -2,7 +2,20 @@
 
 from django.db import models
 
+# heim/models.py
 
+class Hofn(models.Model):
+    nafn = models.CharField(max_length=100)
+    lysing = models.TextField(blank=True)
+    mynd = models.ImageField(upload_to="hofnir/")
+
+    hofn_vikunnar = models.BooleanField(
+        default=False,
+        verbose_name="Höfn vikunnar"
+    )
+
+    def __str__(self):
+        return self.nafn
 
 class Announcement(models.Model):
     title = models.CharField(

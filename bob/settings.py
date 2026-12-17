@@ -41,6 +41,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'hafnir',
     'heim',
     'aflaheimildir',
     'batar',
@@ -76,6 +77,7 @@ TEMPLATES = [
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
+                'hafnir.context_processors.hofn_vikunnar',
                 'heim.context_processors.announcement',
                 'heim.context_processors.menu_items',
                 'ordasafn.context_processors.ord_dagsins',

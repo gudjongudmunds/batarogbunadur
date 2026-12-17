@@ -23,6 +23,7 @@
     <script src="{% static 'js/form_script.js' %}" defer></script>
     <script src="{% static 'js/feedback.js' %}" defer></script>
     <script src="{% static 'js/announcement.js' %}" defer></script>
+    <script src="{% static 'js/hafnir.js' %}" defer></script>
 
     <script>
 
@@ -78,8 +79,8 @@
 
 {% include 'includes/_cookie_notice.html' %}
 
-<div class="testing-banner">
-    🚧 ÞESSI SÍÐA ER Í VINNSLU! | Efni hér á síðunni er eingöngu til prufu og endurspeglar ekki raunverulegar upplýsingar. 🚧
+<div class="dev-banner">
+    ⚠️ ÞESSI SÍÐA ER Í VINNSLU! | Efni hér á síðunni er eingöngu til prufu og endurspeglar ekki raunveruleg gögn.
 </div>
 
 {% if announcement %}
@@ -88,18 +89,17 @@
      data-announcement-id="{{ announcement.id }}">
 
     <button id="close-announcement"
-            class="announcement-close">
-        ×
+        class="announcement-close">
+        ✕
     </button>
 
     {% if announcement.image %}
-        <img src="{{ announcement.image.url }}"
-             alt="{{ announcement.title }}"
-             class="announcement-image">
+    <img src="{{ announcement.image.url }}"
+         alt="{{ announcement.title }}"
+         class="announcement-image">
     {% endif %}
 
-    <h2>{{ announcement.title }}</h2>
-
+    <h3>{{ announcement.title }}</h3>
     <p>{{ announcement.message|linebreaks }}</p>
 
 </div>
@@ -137,13 +137,37 @@
     </div>
 </div>
 
-<div class="logo-panel">
-    <a href="{% url 'index_sida' %}">
-        <img
-            src="{% static 'images/lg_bob_vefur.jpg' %}"
-            alt="Bátar og búnaður ehf."
-            class="site-logo">
-    </a>
+<div class="logo-wrapper">
+
+    {% if hofn_vikunnar %}
+    <div class="harbour-of-week">
+        <a href="#" id="hofn-link">
+            ⚓ Höfn vikunnar: {{ hofn_vikunnar.nafn }}!
+        </a>
+    </div>
+    {% endif %}
+
+    <div class="logo-panel">
+        <a href="{% url 'index_sida' %}">
+            <img
+                src="{% static 'images/lg_bob_vefur.jpg' %}"
+                alt="Bátar og búnaður ehf."
+                class="site-logo">
+        </a>
+    </div>
+
+    {% if ord_dagsins %}
+    <div class="word-of-day">
+        <details>
+            <summary>
+                📖 Orð dagsins:
+                <strong>{{ ord_dagsins.ord }}</strong>
+            </summary>
+            <p>{{ ord_dagsins.skyring }}</p>
+        </details>
+    </div>
+    {% endif %}
+
 </div>
 
 <div class="contact-panel">
@@ -200,18 +224,6 @@
     </div>
 </header>
 
-{% if ord_dagsins %}
-<div class="word-of-day">
-    <details>
-        <summary>
-            📖 Orð dagsins:
-            <strong>{{ ord_dagsins.ord }}</strong>
-        </summary>
-        <p>{{ ord_dagsins.skyring }}</p>
-    </details>
-</div>
-{% endif %}
-
 <main class="main-content">
     {% block content1 %}{% endblock %}
     {% block content2 %}{% endblock %}
@@ -232,13 +244,10 @@
 </footer>
 
 <div id="feedback-modal" class="feedback-modal">
-
     <div class="feedback-content">
-        <button id="close-feedback" class="close-feedback">
-        ×
-        </button>
 
         <h3>Hvernig líkar þér nýja heimasíðan?</h3>
+
         <h5>Smelltu á stjörnur og skráðu umsögn ef þú hefur tíma</h5>
 
         <div class="stars">
@@ -257,9 +266,46 @@
         <button id="send-feedback">
             Senda umsögn
         </button>
+        <button id="close-feedback" class="close-feedback">
+            &times;
+        </button>
+    </div>
+</div>
+
+
+<!-- HÖFN VIKUNNAR POPUP -->
+
+{% if hofn_vikunnar %}
+
+<div id="hofnModal" class="hofn-modal">
+
+    <div class="hofn-modal-content">
+
+        <h3>{{ hofn_vikunnar.nafn }}</h3>
+
+        {% if hofn_vikunnar.mynd %}
+        <img
+            src="{{ hofn_vikunnar.mynd.url }}"
+            alt="{{ hofn_vikunnar.nafn }}"
+            class="hofn-image">
+        {% endif %}
+
+        {% if hofn_vikunnar.lysing %}
+        <p>{{ hofn_vikunnar.lysing|linebreaksbr }}</p>
+        {% endif %}
+
+        <button
+            type="button"
+            class="hofn-close"
+            aria-label="Loka glugga">
+            &times;
+        </button>
 
     </div>
 
 </div>
+
+{% endif %}
+
 </body>
 </html>

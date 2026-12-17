@@ -4,8 +4,16 @@ from .models import Fyrirspurn
 from .models import PageVisit
 # Register your models here.
 from .models import VefUmsogn
-
 from .models import Announcement
+from .models import Hofn
+
+@admin.register(Hofn)
+class HofnAdmin(admin.ModelAdmin):
+    list_display = (
+        "nafn",
+        "hofn_vikunnar",
+    )
+
 
 @admin.register(Announcement)
 class AnnouncementAdmin(admin.ModelAdmin):
