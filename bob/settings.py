@@ -35,6 +35,9 @@ DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 # Secure cookies in production
 SESSION_COOKIE_SECURE = not DEBUG
 CSRF_COOKIE_SECURE = not DEBUG
+# HSTS: start with a short duration in production
+SECURE_HSTS_SECONDS = 300 if not DEBUG else 0
+
 # Ofangr.lína sett við að koma heimasíðu á netið.
 
 ALLOWED_HOSTS = [
