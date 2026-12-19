@@ -18,17 +18,20 @@ from os import getenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+# Load local environment settings
+from dotenv import load_dotenv
 
+load_dotenv(BASE_DIR / ".env")
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-hrws)5ngjhw-co#+3l@&_^n4-g^qpbgag31=#_%69l8^v_9&(z'
+SECRET_KEY = os.environ["DJANGO_SECRET_KEY"]
 # Hægt að setja eftirfarandi á eftir = þ.e. getenv('SECRET_KEY') 
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.environ.get("DJANGO_DEBUG", "False").lower() == "true"
 # Ofangr.lína sett við að koma heimasíðu á netið.
 
 ALLOWED_HOSTS = [
