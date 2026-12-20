@@ -28,19 +28,27 @@ Skráning á bát
         </h5>
     {% endif %}
 
-<form method="post"
-      action=""
-      enctype="multipart/form-data">
+    <!-- Image upload information -->
+    <div class="image-upload-notice" role="note">
+        <strong>
+            ⚠️ Athugið varðandi myndir hér að neðan! Hægt að tengja allt að 20 myndir, hámarksstærð hverrar myndar er 5 MB og leyfilegt myndasnið er JPG, PNG og WebP.
+            <br><br>
+        </strong>
+    </div>
 
-    {% csrf_token %}
+    <form method="post"
+          action=""
+          enctype="multipart/form-data">
 
-    {{ form.as_p }}
+        {% csrf_token %}
 
-    <button type="submit">
-        Skrá bát
-    </button>
+        {{ form.as_p }}
 
-</form>
+        <button type="submit">
+            Skrá bát
+        </button>
+
+    </form>
 
     {% if message_uppl %}
         <h5 style="text-align:center;">

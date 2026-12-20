@@ -12,6 +12,35 @@ Skráning á búnaði
 
 {% block content1 %}
 
+<style>
+/* Red validation error messages */
+.form-container ul.errorlist {
+    color: #b00020 !important;
+    background-color: #fff0f0 !important;
+    border: 2px solid #dc3545 !important;
+    border-left: 6px solid #b00020 !important;
+    border-radius: 8px;
+    padding: 12px 16px !important;
+    margin: 10px 0 15px !important;
+    list-style: none;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    line-height: 1.5;
+}
+
+.form-container ul.errorlist li {
+    color: #b00020 !important;
+}
+
+/* Mobile screens */
+@media (max-width: 600px) {
+    .form-container ul.errorlist {
+        font-size: 15px !important;
+        padding: 10px 12px !important;
+    }
+}
+</style>
+
 <div class="form-container">
 
     <h2 class="equipment-title" style="text-align:center;">
@@ -28,6 +57,16 @@ Skráning á búnaði
             {{ message_upplys }}
         </h5>
     {% endif %}
+
+    <!-- Image upload information -->
+    <div class="image-upload-notice" role="note">
+        <strong>
+            ⚠️ Athugið varðandi myndir hér að neðan!
+            Hægt er að tengja allt að 6 myndir.
+            Hámarksstærð hverrar myndar er 5 MB.
+            Leyfileg myndasnið eru JPG, PNG og WebP.
+        </strong>
+    </div>
 
     <form method="post"
           action=""

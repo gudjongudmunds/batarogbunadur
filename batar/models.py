@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils.text import slugify
 from django.core.validators import RegexValidator
+from uuid import uuid4
 import os
 
 
@@ -17,7 +18,17 @@ simi_validator = RegexValidator(
 
 def dynamic_upload_path(instance, filename):
     folder_name = slugify(instance.nr)
-    return os.path.join('uploads', 'batar', folder_name, filename)
+
+    extension = os.path.splitext(filename)[1].lower()
+
+    unique_filename = f"{uuid4().hex}{extension}"
+
+    return os.path.join(
+        'uploads',
+        'batar',
+        folder_name,
+        unique_filename
+    )
 
 
 class Batategund(models.Model):

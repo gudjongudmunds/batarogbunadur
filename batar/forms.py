@@ -1,5 +1,40 @@
 from django import forms
 from .models import BatarFyrirspurn, Batar
+from PIL import Image, UnidentifiedImageError
+
+def validate_boat_image(uploaded_file):
+    if not uploaded_file:
+        return uploaded_file
+
+    # Maximum 5 MB per image
+    max_size = 5 * 1024 * 1024
+
+    if uploaded_file.size > max_size:
+        raise forms.ValidationError(
+            "Myndin má ekki vera stærri en 5 MB."
+        )
+
+    # Check the actual image format
+    try:
+        uploaded_file.seek(0)
+
+        with Image.open(uploaded_file) as image:
+            if image.format not in ("JPEG", "PNG", "WEBP"):
+                raise forms.ValidationError(
+                    "Aðeins JPG, PNG og WebP myndir eru leyfðar."
+                )
+
+            image.verify()
+
+    except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
+        raise forms.ValidationError(
+            "Skráin er ekki gild mynd."
+        )
+
+    finally:
+        uploaded_file.seek(0)
+
+    return uploaded_file
 
 class BatarfyrirspurnForm(forms.ModelForm):
     boat_name = forms.CharField(
@@ -25,6 +60,7 @@ class BatarfyrirspurnForm(forms.ModelForm):
         super().__init__(*args, **kwargs)
         if boat:
             self.fields['boat_name'].initial = boat.nafn
+
 
 class BatarskraningForm(forms.ModelForm):
     class Meta:
@@ -112,3 +148,20 @@ class BatarskraningForm(forms.ModelForm):
             'mynd19':'Tengdu mynd nr. 19',
             'mynd20':'Tengdu mynd nr. 20 (síðast myndin)',
             }
+        
+    def clean(self):
+        cleaned_data = super().clean()
+
+        for number in range(1, 21):
+            field_name = f"mynd{number}"
+            uploaded_file = cleaned_data.get(field_name)
+
+            if uploaded_file:
+                try:
+                    cleaned_data[field_name] = validate_boat_image(
+                        uploaded_file
+                    )
+                except forms.ValidationError as error:
+                    self.add_error(field_name, error)
+
+        return cleaned_data
