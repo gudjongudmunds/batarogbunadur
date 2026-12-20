@@ -50,6 +50,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'axes',
     'hafnir',
     'heim',
     'aflaheimildir',
@@ -75,7 +76,16 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'axes.middleware.AxesMiddleware',
 ]
+
+AUTHENTICATION_BACKENDS = [
+    'axes.backends.AxesStandaloneBackend',
+    'django.contrib.auth.backends.ModelBackend',
+]
+# Django Admin login protection
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = 1
 
 ROOT_URLCONF = 'bob.urls'
 
