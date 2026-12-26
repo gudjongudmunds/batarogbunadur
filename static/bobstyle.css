@@ -2134,3 +2134,202 @@ h3 {
         padding: 10px 12px;
     }
 }
+
+/* ==========================================
+   MOBILE FIX: ORÐ DAGSINS & HÖFN VIKUNNAR
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    /* Logo section */
+    .logo-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 10px;
+        box-sizing: border-box;
+    }
+
+    /* Harbour of the week */
+/* Fix Höfn vikunnar overlapping logo */
+
+    .harbour-of-week {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        transform: none !important;
+
+        width: calc(100% - 24px);
+        margin: 0 auto 10px;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .logo-panel {
+        position: relative;
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    .harbour-of-week a {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+
+    .site-logo {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Word of the day */
+    .word-of-day {
+        width: calc(100% - 24px);
+        max-width: 100%;
+        box-sizing: border-box;
+        margin: 0 auto;
+    }
+
+    .word-of-day details {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .word-of-day summary {
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.5;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        cursor: pointer;
+    }
+
+    .word-of-day p {
+        padding: 10px 12px;
+        font-size: 14px;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+    }
+
+    /* Harbour popup */
+    .hofn-modal {
+        box-sizing: border-box;
+        padding: 12px;
+    }
+
+    .hofn-modal-content {
+        width: 100%;
+        max-width: 500px;
+        max-height: 85dvh;
+        overflow-y: auto;
+        box-sizing: border-box;
+        margin: auto;
+        padding: 20px 15px;
+        overflow-wrap: anywhere;
+    }
+
+    .hofn-image {
+        display: block;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        max-height: 45dvh;
+        object-fit: contain;
+        margin: 10px auto;
+    }
+
+}
+
+/* ==========================================
+   MOBILE: SKRÁÐU Á SÖLUSKRÁ
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .quick-links-left {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+
+        width: 100%;
+        gap: 8px;
+        text-align: center;
+    }
+
+    .quick-links-left strong {
+        display: block;
+        width: 100%;
+        margin-bottom: 5px;
+        text-align: center;
+    }
+
+    .quick-links-left a {
+        display: block;
+        width: auto;
+        text-align: center;
+        padding: 5px 12px;
+    }
+
+}
+
+/* ==========================================
+   MOBILE: CENTER HÖFN VIKUNNAR & ORÐ DAGSINS
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    /* Center both sections */
+
+    .logo-wrapper .harbour-of-week,
+    .logo-wrapper .word-of-day {
+        position: static !important;
+        transform: none !important;
+
+        width: calc(100% - 24px);
+        max-width: 100%;
+        margin-left: auto !important;
+        margin-right: auto !important;
+
+        text-align: center !important;
+        box-sizing: border-box;
+    }
+
+    /* Center Höfn vikunnar text */
+
+    .harbour-of-week a {
+        display: block;
+        width: 100%;
+        text-align: center !important;
+    }
+
+    /* Center Orð dagsins text */
+
+    .word-of-day details {
+        width: 100%;
+        text-align: center !important;
+    }
+
+    .word-of-day summary {
+        display: block;
+        text-align: center !important;
+        list-style: none;
+    }
+
+    .word-of-day summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .word-of-day p {
+        text-align: center !important;
+    }
+
+}

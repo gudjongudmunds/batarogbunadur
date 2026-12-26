@@ -54,6 +54,11 @@ def validate_equipment_image(uploaded_file):
 
 class BunadurfyrirspurnForm(forms.ModelForm):
 
+    website = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput()
+    )
+
     boat_name = forms.CharField(
         max_length=100,
         required=False,
@@ -84,12 +89,27 @@ class BunadurfyrirspurnForm(forms.ModelForm):
         if boat:
             self.fields['boat_name'].initial = boat.nafn
 
+    def clean_website(self):
+        website = self.cleaned_data.get("website", "")
+
+        if website:
+            raise forms.ValidationError(
+                "Ekki tókst að senda eyðublaðið."
+            )
+
+        return website
+
 
 # ==========================================
 # EQUIPMENT REGISTRATION FORM
 # ==========================================
 
 class BunadurskraningForm(forms.ModelForm):
+
+    website = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput()
+    )
 
     class Meta:
         model = Bunadur
@@ -145,3 +165,13 @@ class BunadurskraningForm(forms.ModelForm):
                     self.add_error(field_name, error)
 
         return cleaned_data
+
+    def clean_website(self):
+        website = self.cleaned_data.get("website", "")
+
+        if website:
+            raise forms.ValidationError(
+                "Ekki tókst að senda eyðublaðið."
+            )
+
+        return website

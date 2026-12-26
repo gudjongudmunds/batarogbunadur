@@ -10,6 +10,7 @@ from .models import Batar, BatarFyrirspurn, Batategund
 # Create your views here.
 
 from django.db.models import Q
+from spam_protection.mixins import SubmissionRateLimitMixin
 
 class BatarlistiView(ListView):
     template_name = 'batar/batarlisti.html'
@@ -72,7 +73,8 @@ class BaturmyndirView(DetailView):
     slug_field = 'slug' 
     slug_url_kwarg = 'slug'
 
-class BaturfyrirspurnView(CreateView):
+class BaturfyrirspurnView(SubmissionRateLimitMixin, CreateView):
+    rate_limit_form_type = "boat_inquiry"
     model = BatarFyrirspurn
     form_class = BatarfyrirspurnForm
     template_name = 'batar/baturfyrirspurn.html'
@@ -92,7 +94,8 @@ class BaturfyrirspurnView(CreateView):
 class BaturfyrirspurntakkView(TemplateView):
     template_name= 'batar/baturfyrirspurntakk.html'
     
-class BataskraningView(CreateView):
+class BataskraningView(SubmissionRateLimitMixin, CreateView):
+    rate_limit_form_type = "boat_registration"
     model = Batar
     form_class = BatarskraningForm
     template_name = 'batar/bataskraning.html'

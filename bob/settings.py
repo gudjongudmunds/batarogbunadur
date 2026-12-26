@@ -50,6 +50,7 @@ ALLOWED_HOSTS = [
 # Application definition
 
 INSTALLED_APPS = [
+    'spam_protection',
     'axes',
     'hafnir',
     'heim',

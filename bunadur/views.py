@@ -6,6 +6,7 @@ from django.views.generic.edit import CreateView
 from django.views.generic import ListView, DetailView
 from .forms import BunadurfyrirspurnForm, BunadurskraningForm
 from .models import Bunadur, BunadurFyrirspurn
+from spam_protection.mixins import SubmissionRateLimitMixin
 
 # Create your views here.
 
@@ -35,7 +36,8 @@ class BunadurmyndirView(DetailView):
     slug_field = 'slug' 
     slug_url_kwarg = 'slug'
 
-class BunadurfyrirspurnView(CreateView):
+class BunadurfyrirspurnView(SubmissionRateLimitMixin, CreateView):
+    rate_limit_form_type = "equipment_inquiry"
     model = BunadurFyrirspurn
     form_class = BunadurfyrirspurnForm
     template_name = 'bunadur/bunadurfyrirspurn.html'
@@ -58,7 +60,8 @@ class BunadurfyrirspurnView(CreateView):
 class BunadurfyrirspurntakkView(TemplateView):
     template_name= 'bunadur/bunadurfyrirspurntakk.html'
     
-class BunadurskraningView(CreateView):
+class BunadurskraningView(SubmissionRateLimitMixin, CreateView):
+    rate_limit_form_type = "equipment_registration"
     model = Bunadur
     form_class = BunadurskraningForm
     template_name = 'bunadur/bunadurskraning.html'

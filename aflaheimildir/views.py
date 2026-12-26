@@ -1,10 +1,16 @@
 from itertools import chain
 
-from django.views.generic import DetailView, TemplateView
-
+from django.views.generic import (
+    DetailView,
+    TemplateView,
+    CreateView,
+)
 from django.urls import reverse_lazy
-from .models import Tegundsjavaraf
 from django.shortcuts import redirect
+from django.http import HttpResponse
+
+from spam_protection.mixins import SubmissionRateLimitMixin
+from spam_protection.rate_limit import check_submission_limit
 
 from .models import (
     Aflhlutdeild,
@@ -21,13 +27,22 @@ from .forms import (
     AflaheimFyrirspurnForm,
 )
 
-from django.views.generic import CreateView
+
+# ==========================================
+# AF LAHEIMILDIR - REGISTRATION THANK YOU
+# ==========================================
 
 class AflaheimSkraningTakkView(TemplateView):
+
     template_name = "aflaheimildir/aflaheimskraningtakk.html"
 
 
+# ==========================================
+# DETAIL VIEWS
+# ==========================================
+
 class AflhlutdeildLysingView(DetailView):
+
     model = Aflhlutdeild
     template_name = "aflaheimildir/aflhlutdeildlysing.html"
     slug_field = "slug"
@@ -35,6 +50,7 @@ class AflhlutdeildLysingView(DetailView):
 
 
 class AflamarkLysingView(DetailView):
+
     model = Aflamark
     template_name = "aflaheimildir/aflamarklysing.html"
     slug_field = "slug"
@@ -42,13 +58,24 @@ class AflamarkLysingView(DetailView):
 
 
 class GrasleyfiLysingView(DetailView):
+
     model = Grasleyfi
     template_name = "aflaheimildir/grasleyfilysing.html"
     slug_field = "slug"
     slug_url_kwarg = "slug"
 
 
-class AflaheimskraningView(TemplateView):
+# ==========================================
+# AF LAHEIMILDIR REGISTRATION
+# RATE LIMIT: 3 ATTEMPTS PER HOUR
+# ==========================================
+
+class AflaheimskraningView(
+    SubmissionRateLimitMixin,
+    TemplateView
+):
+
+    rate_limit_form_type = "quota_registration"
 
     template_name = "aflaheimildir/aflaheimskraning.html"
 
@@ -71,27 +98,57 @@ class AflaheimskraningView(TemplateView):
 
     def post(self, request, *args, **kwargs):
 
+        # Check rate limit before processing registration
+
+        if not check_submission_limit(
+            request,
+            self.rate_limit_form_type
+        ):
+
+            return HttpResponse(
+                "Of margar innsendingar. "
+                "Vinsamlegast reyndu aftur síðar.",
+                status=429,
+                content_type="text/plain; charset=utf-8"
+            )
+
         form_type = request.POST.get("form_type")
+
+        # ----------------------------------
+        # AFLAHLUTDEILD
+        # ----------------------------------
 
         if form_type == "hlutdeild":
 
             form = AflhlutdeildForm(request.POST)
 
             if form.is_valid():
+
                 form.save()
+
                 return redirect(
-                    'aflaheimskraningtakk_sida'
+                    "aflaheimskraningtakk_sida"
                 )
+
+        # ----------------------------------
+        # AFLAMARK
+        # ----------------------------------
 
         elif form_type == "aflamark":
 
             form = AflamarkForm(request.POST)
 
             if form.is_valid():
+
                 form.save()
+
                 return redirect(
-                    'aflaheimskraningtakk_sida'
+                    "aflaheimskraningtakk_sida"
                 )
+
+        # ----------------------------------
+        # GRÁSLEPPULEYFI
+        # ----------------------------------
 
         elif form_type == "grasleyfi":
 
@@ -110,40 +167,54 @@ class AflaheimskraningView(TemplateView):
                 grasleyfi.save()
 
                 return redirect(
-                    'aflaheimskraningtakk_sida'
+                    "aflaheimskraningtakk_sida"
                 )
 
         return self.get(request, *args, **kwargs)
-    
-    
-class AflaheimFyrirspurnView(CreateView):
+
+
+# ==========================================
+# AF LAHEIMILDIR INQUIRY
+# RATE LIMIT: 5 ATTEMPTS PER HOUR
+# ==========================================
+
+class AflaheimFyrirspurnView(
+    SubmissionRateLimitMixin,
+    CreateView
+):
+
+    rate_limit_form_type = "quota_inquiry"
 
     model = AflaheimFyrirspurn
 
     form_class = AflaheimFyrirspurnForm
 
-    template_name = 'aflaheimildir/aflaheimfyrirspurn.html'
+    template_name = "aflaheimildir/aflaheimfyrirspurn.html"
 
     success_url = reverse_lazy(
-        'aflaheimfyrirspurntakk_sida'
+        "aflaheimfyrirspurntakk_sida"
     )
 
     def get_context_data(self, **kwargs):
 
         context = super().get_context_data(**kwargs)
 
-        context['tegund'] = self.kwargs.get('tegund')
-        context['slug'] = self.kwargs.get('slug')
+        context["tegund"] = self.kwargs.get("tegund")
+        context["slug"] = self.kwargs.get("slug")
 
         return context
 
     def form_valid(self, form):
 
-        form.instance.tegund = self.kwargs['tegund']
-        form.instance.slug = self.kwargs['slug']
+        form.instance.tegund = self.kwargs["tegund"]
+        form.instance.slug = self.kwargs["slug"]
 
         return super().form_valid(form)
 
+
+# ==========================================
+# AF LAHEIMILDIR LIST
+# ==========================================
 
 class AflaheimlistiView(TemplateView):
 

@@ -37,6 +37,12 @@ def validate_boat_image(uploaded_file):
     return uploaded_file
 
 class BatarfyrirspurnForm(forms.ModelForm):
+
+    website = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput()
+    )
+
     boat_name = forms.CharField(
         max_length=100, 
         required=False, 
@@ -61,8 +67,27 @@ class BatarfyrirspurnForm(forms.ModelForm):
         if boat:
             self.fields['boat_name'].initial = boat.nafn
 
+    def clean_website(self):
+        website = self.cleaned_data.get("website", "")
+
+        if website:
+            raise forms.ValidationError(
+                "Ekki tókst að senda eyðublaðið."
+            )
+
+        return website
+
 
 class BatarskraningForm(forms.ModelForm):
+
+    website = forms.CharField(
+        required=False,
+        widget=forms.HiddenInput()
+    )
+
+    # Keep your existing code below
+
+
     class Meta:
         model = Batar
         fields = ['nr', 
@@ -165,3 +190,13 @@ class BatarskraningForm(forms.ModelForm):
                     self.add_error(field_name, error)
 
         return cleaned_data
+
+    def clean_website(self):
+        website = self.cleaned_data.get("website", "")
+
+        if website:
+            raise forms.ValidationError(
+                "Ekki tókst að senda eyðublaðið."
+            )
+
+        return website
