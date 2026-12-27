@@ -83,28 +83,6 @@
     ⚠️ ÞESSI SÍÐA ER Í VINNSLU! | Efni hér á síðunni er eingöngu til prufu og endurspeglar ekki raunveruleg gögn.
 </div>
 
-{% if announcement %}
-<div id="announcement-box"
-     class="announcement-box"
-     data-announcement-id="{{ announcement.id }}">
-
-    <button id="close-announcement"
-        class="announcement-close">
-        ✕
-    </button>
-
-    {% if announcement.image %}
-    <img src="{{ announcement.image.url }}"
-         alt="{{ announcement.title }}"
-         class="announcement-image">
-    {% endif %}
-
-    <h3>{{ announcement.title }}</h3>
-    <p>{{ announcement.message|linebreaks }}</p>
-
-</div>
-{% endif %}
-
 <div class="top-header">
     <div class="header-content">
 
@@ -223,6 +201,37 @@
 
     </div>
 </header>
+
+<!-- ANNOUNCEMENT BANNER -->
+
+{% if announcement %}
+<div id="announcement-box"
+     class="announcement-banner"
+     data-announcement-id="{{ announcement.id }}">
+
+    {% if announcement.image %}
+    <img src="{{ announcement.image.url }}"
+         alt="{{ announcement.title }}"
+         class="announcement-banner-image">
+    {% endif %}
+
+    <div class="announcement-banner-content">
+        <strong>{{ announcement.title }}</strong>
+
+        <div class="announcement-banner-message">
+            {{ announcement.message|linebreaksbr }}
+        </div>
+    </div>
+
+    <button id="close-announcement"
+            class="announcement-banner-close"
+            type="button"
+            aria-label="Loka tilkynningu">
+        &times;
+    </button>
+
+</div>
+{% endif %}
 
 <main class="main-content">
     {% block content1 %}{% endblock %}

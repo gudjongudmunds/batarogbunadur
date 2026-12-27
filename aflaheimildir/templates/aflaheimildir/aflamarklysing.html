@@ -13,106 +13,155 @@ Aflamark - {{ object.tegsjavaraf }}
 
 {% block content1 %}
 
-<h1 class="quota-title" style="text-align:center;">
-    {{ object.tegund }}
-</h1>
+<div class="quota-detail-page">
 
-<p style="text-align:center;">
-    Síðast uppfært {{ object.uppf_dags|date:'d.m.Y' }}
-</p>
+    <!-- TITLE -->
 
-<table class="short-table">
+    <div class="quota-detail-header">
 
-    {% if object.lmynd %}
-    <tr>
-        <td colspan="2">
-            <img src="{{ object.lmynd.url }}"
-                 alt="{{ object.tegsjavaraf }}"
-                 class="table-image img-responsive">
-        </td>
-    </tr>
-    {% endif %}
+        <h1>{{ object.tegund }}</h1>
 
-    <tr>
-        <td>Tegund aflamarks:</td>
-        <td>{{ object.teg_amark }}</td>
-    </tr>
-    
-    {% if object.bat_nr %}
-    <tr>
-        <td>Af bát nr.:</td>
-        <td>{{ object.bat_nr|default:"Óþekkt" }}</td>
-    </tr>
-    {% endif %}
+        <p class="quota-updated">
+            Síðast uppfært
+            {{ object.uppf_dags|date:'d.m.Y' }}
+        </p>
+
+    </div>
 
 
-    <tr>
-        <td>Tegund sjávarafurða:</td>
-        <td>{{ object.tegsjavaraf }}</td>
-    </tr>
+    <!-- MAIN INFORMATION CARD -->
 
-    <tr>
-        <td>Aflamark:</td>
-        <td>{{ object.magn_birting }} </td>
-    </tr>
+    <section class="quota-detail-card">
 
-    <tr>
-        <td>Verð:</td>
-        <td>
-            {{ object.aaetl_samt_verd|format_number|default:"Óskað er eftir tilboði" }}
-        </td>
-    </tr>
+        {% if object.lmynd %}
 
-</table>
+        <div class="quota-detail-image">
 
-<table class="short-table">
+            <img
+                src="{{ object.lmynd.url }}"
+                alt="{{ object.tegsjavaraf }}"
+                loading="lazy">
+
+        </div>
+
+        {% endif %}
+
+
+        <div class="quota-detail-info">
+
+            <div class="quota-detail-row">
+
+                <span class="quota-label">
+                    Tegund aflamarks
+                </span>
+
+                <span class="quota-value">
+                    {{ object.teg_amark }}
+                </span>
+
+            </div>
+
+
+            {% if object.bat_nr %}
+
+            <div class="quota-detail-row">
+
+                <span class="quota-label">
+                    Af bát nr.
+                </span>
+
+                <span class="quota-value">
+                    {{ object.bat_nr }}
+                </span>
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="quota-detail-row">
+
+                <span class="quota-label">
+                    Tegund sjávarafurða
+                </span>
+
+                <span class="quota-value">
+                    {{ object.tegsjavaraf }}
+                </span>
+
+            </div>
+
+
+            <div class="quota-detail-row">
+
+                <span class="quota-label">
+                    Aflamark
+                </span>
+
+                <span class="quota-value">
+                    {{ object.magn_birting }}
+                </span>
+
+            </div>
+
+
+            <div class="quota-detail-row">
+
+                <span class="quota-label">
+                    Verð
+                </span>
+
+                <span class="quota-value quota-price">
+                    {{ object.aaetl_samt_verd|format_number|default:"Óskað er eftir tilboði" }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DESCRIPTION -->
 
     {% if object.lys_bob %}
-    <tr>
-        <td>
-            <h3>Lýsing</h3>
-        </td>
-    </tr>
 
-    <tr>
-        <td>
-            {{ object.lys_bob |linebreaks }}
-        </td>
-    </tr>
+    <section class="quota-description-card">
+
+        <h2>Lýsing</h2>
+
+        <div class="quota-description-text">
+            {{ object.lys_bob|linebreaks }}
+        </div>
+
+    </section>
+
     {% endif %}
 
-</table>
+</div>
 
 <script src="{% static 'scripts/js.js' %}"></script>
 
 {% endblock %}
 
+
 {% block content2 %}
 {% endblock %}
 
+
 {% block content3 %}
 
-<table class="short-table">
+<div class="quota-enquiry-section">
 
-    <tr>
-        <td>
-            <h3>Fyrirspurn</h3>
-        </td>
-    </tr>
+    <h2>Fyrirspurn</h2>
 
-    <tr>
-        <td style="text-align:center;">
+    <a href="{% url 'aflaheimfyrirspurn_sida' 'aflamark' object.slug %}"
+       class="quota-enquiry-button">
 
-        <a href="{% url 'aflaheimfyrirspurn_sida' 'aflamark' object.slug %}"
-            class="boat-enquiry-btn">
+        Senda fyrirspurn um aflamark
 
-            Senda fyrirspurn um aflamark
+    </a>
 
-        </a>
-
-        </td>
-    </tr>
-
-</table>
+</div>
 
 {% endblock %}
