@@ -23,15 +23,27 @@ Aflahlutdeild - {{ object.tegsjavaraf }}
 
 <table class="short-table">
 
-    {% if object.lmynd %}
-    <tr>
-        <td colspan="2">
-            <img src="{{ object.lmynd.url }}"
-                 alt="{{ object.tegsjavaraf }}"
-                 class="table-image img-responsive">
-        </td>
-    </tr>
-    {% endif %}
+{% if object.lmynd %}
+<tr>
+    <td colspan="2" style="text-align:center;">
+
+        <img src="{{ object.lmynd.url }}"
+             alt="{{ object.tegsjavaraf }}"
+             style="
+                 display:block;
+                 width:100%;
+                 max-width:250px;
+                 max-height:200px;
+                 height:auto;
+                 object-fit:contain;
+                 margin:10px auto;
+                 border-radius:8px;
+             ">
+
+    </td>
+</tr>
+{% endif %}
+
 
     <tr>
         <td>Tegund aflaheimildar:</td>
