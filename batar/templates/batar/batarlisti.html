@@ -3,7 +3,7 @@
 {% load custom_filters %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
+Þetta er síða fyrir Báta og búnað skipasölu.
 Hér er listi yfir báta sem eru á söluskrá hjá okkur.
 {% endblock %}
 
@@ -13,206 +13,401 @@ Söluskrá fyrir báta
 
 {% block css_files %}
 {% endblock %}
-   
+
+
 {% block content1 %}
+
 <h1 class="boat-title" style="text-align:center;">
     Söluskrá báta
 </h1>
+
+
+<!-- ========================================
+     SEARCH FORM
+======================================== -->
+
 <table class="search-table">
     <tr>
         <td>
+
             <form method="GET" action="">
 
-                <input type="text"
-                       name="search"
-                       placeholder="Nafn á bát"
-                       value="{{ request.GET.search }}">
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Nafn á bát"
+                    value="{{ request.GET.search }}">
 
-            <select name="tegund">
-    <option value="">Allar tegundir</option>
+                <select name="tegund">
 
-    {% for tegund in tegundir %}
-        <option value="{{ tegund.id }}"
-                {% if request.GET.tegund == tegund.id|stringformat:"s" %}
-                selected
-                {% endif %}>
-                {{ tegund }}
-                </option>
-                {% endfor %}
-            </select>
+                    <option value="">
+                        Allar tegundir
+                    </option>
+
+                    {% for tegund in tegundir %}
+
+                    <option value="{{ tegund.id }}"
+                        {% if request.GET.tegund == tegund.id|stringformat:"s" %}
+                        selected
+                        {% endif %}>
+
+                        {{ tegund }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
 
                 <button type="submit">
                     Leita
                 </button>
 
             </form>
+
         </td>
     </tr>
 </table>
+
+
+<!-- ========================================
+     BOAT LIST
+======================================== -->
+
 {% if object_list %}
-<table class="compact-table">
-<thead>
-<tr>
-    <td></td>
 
-    <td>
-        <a href="?order_by=nafn{% if request.GET.order_by == 'nafn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'nafn' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Nafn</span>
-        </a>
-    </td>
+<table class="compact-table boat-list-table">
 
-    <td>
-        <a href="?order_by=tegund{% if request.GET.order_by == 'tegund' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'tegund' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Tegund</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=gerd_bat{% if request.GET.order_by == 'gerd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'gerd_bat' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Gerð</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=stadsetn{% if request.GET.order_by == 'stadsetn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'stadsetn' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Árg.</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=br_tonn{% if request.GET.order_by == 'br_tonn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'br_tonn' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Stærð</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=lengd_bat{% if request.GET.order_by == 'lengd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'lengd_bat' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Lengd</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=hradi_bat{% if request.GET.order_by == 'hradi_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'hradi_bat' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>gengur</span>
-        </a>
-    </td>
-
-    <td>
-        <a href="?order_by=verd_bat{% if request.GET.order_by == 'verd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
-           class="sort-link">
-            <span class="sort-icon">
-                {% if request.GET.order_by == 'verd_bat' %}
-                    {% if request.GET.direction == 'desc' %}▼{% else %}▲{% endif %}
-                {% else %}⇵{% endif %}
-            </span>
-            <span>Verð</span>
-        </a>
-    </td>
-
-    <td></td>
-</tr>
-</thead>
-    <tbody>
-    {% for bat in object_list %}
-    <tr class="clickable-row" data-href="{% url 'baturlysing_sida' bat.slug %}">
-        {% if bat.lmynd %}
-        <td><img src="{{ bat.lmynd.url }}" class="table-image img-responsive"></td>
-        {% else %}
-        <td><img src="{% static 'images/lg_bob_vefur.jpg' %}" class="table-image img-responsive"></td>
-        {% endif %}
-        <td><a href='{% url 'baturlysing_sida' bat.slug %}' class="detail-link">{{ bat.nafn }}</a></td>
-        <td> {{ bat.tegund }}</td>
-        <td>
-            {% with bat.gerd_bat|default:None as gerd_bat_value %}
-                {% if gerd_bat_value %}
-                    {{ gerd_bat_value }}
-                {% else %}
-                    {{ bat.smidast }}
-                {% endif %}
-            {% endwith %}
-        </td>        
-        <td> {{ bat.arg_bat }}</td>
-        <td> {{ bat.br_tonn|decimal_comma }} bt.</td>
-        <td> {{ bat.lengd_bat|decimal_comma }} m.</td>
-        <td> {{ bat.hradi_bat|default:"óvíst" }}</td>
-        <td>
-            {% if bat.verd_bat %}
-                {{ bat.verd_bat|millions }} millj.
-            {% else %}
-                Tilboð!
-            {% endif %}
-        </td>
-        <td class="alert-note"> {{ bat.att|default:"" }}</td>
-    </tr>
-    {% endfor %}
-    </tbody>
-</table>
-{% else %} 
-<table class="compact-table">
     <thead>
         <tr>
-        <td></td>
-        <td><a href="?order_by=nafn{% if request.GET.order_by == 'nafn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Nafn</a></td> 
-        <td><a href="?order_by=tegund{% if request.GET.order_by == 'tegund' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Tegund</a></td> 
-        <td><a href="?order_by=gerd_bat{% if request.GET.order_by == 'gerd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Gerð</a></td> 
-        <td><a href="?order_by=arg_bat{% if request.GET.order_by == 'arg_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Árg.</a></td> 
-        <td><a href="?order_by=br_tonn{% if request.GET.order_by == 'br_tonn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Br.tonn</a></td> 
-        <td><a href="?order_by=lengd_bat{% if request.GET.order_by == 'lengd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Lengd(m)</a></td> 
-        <td><a href="?order_by=hradi_bat{% if request.GET.order_by == 'hradi_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">gengur</a></td> 
-        <td><a href="?order_by=verd_bat{% if request.GET.order_by == 'verd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}" class="detail-link">Verð (millj)</a></td> 
-        <td></td>
+
+            <td></td>
+
+            <!-- NAME -->
+            <td>
+                <a href="?order_by=nafn{% if request.GET.order_by == 'nafn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'nafn' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Nafn</span>
+
+                </a>
+            </td>
+
+            <!-- TYPE -->
+            <td>
+                <a href="?order_by=tegund{% if request.GET.order_by == 'tegund' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'tegund' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Tegund</span>
+
+                </a>
+            </td>
+
+            <!-- MODEL -->
+            <td>
+                <a href="?order_by=gerd_bat{% if request.GET.order_by == 'gerd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'gerd_bat' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Gerð</span>
+
+                </a>
+            </td>
+
+            <!-- YEAR -->
+            <td>
+                <a href="?order_by=stadsetn{% if request.GET.order_by == 'stadsetn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'stadsetn' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Árg.</span>
+
+                </a>
+            </td>
+
+            <!-- TONNAGE -->
+            <td>
+                <a href="?order_by=br_tonn{% if request.GET.order_by == 'br_tonn' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'br_tonn' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Stærð</span>
+
+                </a>
+            </td>
+
+            <!-- LENGTH -->
+            <td>
+                <a href="?order_by=lengd_bat{% if request.GET.order_by == 'lengd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'lengd_bat' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Lengd</span>
+
+                </a>
+            </td>
+
+            <!-- SPEED -->
+            <td>
+                <a href="?order_by=hradi_bat{% if request.GET.order_by == 'hradi_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'hradi_bat' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Gengur</span>
+
+                </a>
+            </td>
+
+            <!-- PRICE -->
+            <td>
+                <a href="?order_by=verd_bat{% if request.GET.order_by == 'verd_bat' and request.GET.direction != 'desc' %}&direction=desc{% else %}&direction=asc{% endif %}"
+                   class="sort-link">
+
+                    <span class="sort-icon">
+                        {% if request.GET.order_by == 'verd_bat' %}
+                            {% if request.GET.direction == 'desc' %}
+                                ▼
+                            {% else %}
+                                ▲
+                            {% endif %}
+                        {% else %}
+                            ⇵
+                        {% endif %}
+                    </span>
+
+                    <span>Verð</span>
+
+                </a>
+            </td>
+
+            <td></td>
+
         </tr>
     </thead>
-    <tr><td><h4>Enginn bátur passar við þessa leit!</h4></td></tr>
+
+
+    <tbody>
+
+        {% for bat in object_list %}
+
+        <tr class="clickable-row"
+            data-href="{% url 'baturlysing_sida' bat.slug %}">
+
+            <!-- IMAGE -->
+            <td class="boat-list-image">
+
+                {% if bat.lmynd %}
+
+                <img src="{{ bat.lmynd.url }}"
+                     alt="{{ bat.nafn }}"
+                     class="table-image img-responsive"
+                     loading="lazy">
+
+                {% else %}
+
+                <img src="{% static 'images/lg_bob_vefur.jpg' %}"
+                     alt="Bátar og búnaður"
+                     class="table-image img-responsive"
+                     loading="lazy">
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- NAME -->
+            <td class="boat-list-name">
+
+                <a href="{% url 'baturlysing_sida' bat.slug %}"
+                   class="detail-link">
+
+                    {{ bat.nafn }}
+
+                </a>
+
+            </td>
+
+
+            <!-- TYPE -->
+            <td class="boat-list-type">
+                {{ bat.tegund }}
+            </td>
+
+
+            <!-- MODEL -->
+            <td class="boat-list-model">
+
+                {% with bat.gerd_bat|default:None as gerd_bat_value %}
+
+                    {% if gerd_bat_value %}
+                        {{ gerd_bat_value }}
+                    {% else %}
+                        {{ bat.smidast }}
+                    {% endif %}
+
+                {% endwith %}
+
+            </td>
+
+
+            <!-- YEAR -->
+            <td class="boat-list-year">
+                {{ bat.arg_bat }}
+            </td>
+
+
+            <!-- TONNAGE -->
+            <td class="boat-list-tonnage">
+                {{ bat.br_tonn|decimal_comma }} bt.
+            </td>
+
+
+            <!-- LENGTH -->
+            <td class="boat-list-length">
+                {{ bat.lengd_bat|decimal_comma }} m.
+            </td>
+
+
+            <!-- SPEED -->
+            <td class="boat-list-speed">
+                {{ bat.hradi_bat|default:"óvíst" }}
+            </td>
+
+
+            <!-- PRICE -->
+            <td class="boat-list-price">
+
+                {% if bat.verd_bat %}
+
+                    {{ bat.verd_bat|millions }} millj.
+
+                {% else %}
+
+                    Tilboð!
+
+                {% endif %}
+
+            </td>
+
+
+            <!-- NOTE -->
+            <td class="alert-note boat-list-note">
+                {{ bat.att|default:"" }}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </tbody>
+
 </table>
+
+
+{% else %}
+
+<!-- ========================================
+     NO RESULTS
+======================================== -->
+
+<div class="boat-no-results">
+
+    <h4>
+        Enginn bátur passar við þessa leit!
+    </h4>
+
+</div>
+
 {% endif %}
+
+
 <script src="{% static 'scripts/js.js' %}"></script>
+
 {% endblock %}
+
 
 {% block content2 %}
 {% endblock %}
+
 
 {% block content3 %}
 {% endblock %}
