@@ -17,6 +17,7 @@ from itertools import chain
 
 from django.http import JsonResponse
 from .forms import VefUmsognForm
+from spam_protection.mixins import SubmissionRateLimitMixin
 
 
 def vista_umsogn(request):
@@ -30,11 +31,13 @@ def vista_umsogn(request):
     return JsonResponse({"success": False})
 
 
-class FyrirspurnView(CreateView):
+class FyrirspurnView(SubmissionRateLimitMixin, CreateView):
     model = Fyrirspurn
     form_class = FyrirspurnForm
     template_name = 'heim/fyrirspurn.html'
-    success_url= 'fyrirspurn/takk'
+    success_url = 'fyrirspurn/takk'
+
+    rate_limit_form_type = "general_contact"
     
 class FyrirspurntakkView(TemplateView):
     template_name= 'heim/fyrirspurntakk.html'

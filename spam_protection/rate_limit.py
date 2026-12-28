@@ -18,6 +18,7 @@ FORM_LIMITS = {
     "equipment_registration": 3,
     "quota_inquiry": 5,
     "quota_registration": 3,
+    "general_contact": 5,
 }
 
 WINDOW_SECONDS = 3600
