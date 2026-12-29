@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", function () {
     setTimeout(function () {
         const modal = document.getElementById("feedback-modal");
         if (modal) {
-            modal.style.display = "block";
+            modal.style.display = "flex";
         }
     }, 15000);
 
@@ -94,6 +94,9 @@ document.addEventListener("DOMContentLoaded", function () {
         let offsetY = 0;
 
         modalContent.addEventListener('mousedown', function (e) {
+            if (window.innerWidth <= 768) {
+            return;
+            }
 
             if (
                 e.target.tagName === "TEXTAREA" ||

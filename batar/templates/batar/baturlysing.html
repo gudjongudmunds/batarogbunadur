@@ -1,9 +1,9 @@
-{% extends 'heim/base.html' %}
+﻿{% extends 'heim/base.html' %}
 {% load static %}
 {% load custom_filters %}
 
 {% block meta_description %}
-Þetta er síða fyrir Báta og búnað skipasölu.  
+Þetta er síða fyrir Báta og búnað skipasölu.
 Hér er lýsing á bát sem er til sölu hjá okkur.
 Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, verð, og fleira.
 {% endblock %}
@@ -17,26 +17,36 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
 
 {% block content1 %}
 
-<table class="short-table"> 
+<table class="short-table">
 <tr><td colspan="2"><h3 class="boat-title">Myndir - {{ batar.nafn }}</h3></td></tr>
 </table>
 <div class="gallery-container">
 
 <div class="gallery-main">
 
-    <button class="gallery-arrow gallery-prev"
-            onclick="previousImage()">
-        &#10094;
-    </button>
+    {% if batar.mynd1 %}
 
-    <img id="currentImage"
-         src="{{ batar.mynd1.url }}"
-         alt="{{ batar.nafn }}">
+        <button class="gallery-arrow gallery-prev"
+                onclick="previousImage()">
+            &#10094;
+        </button>
 
-    <button class="gallery-arrow gallery-next"
-            onclick="nextImage()">
-        &#10095;
-    </button>
+        <img id="currentImage"
+             src="{{ batar.mynd1.url }}"
+             alt="{{ batar.nafn }}">
+
+        <button class="gallery-arrow gallery-next"
+                onclick="nextImage()">
+            &#10095;
+        </button>
+
+    {% else %}
+
+        <div class="gallery-no-image">
+            Engin mynd skráð fyrir þennan bát.
+        </div>
+
+    {% endif %}
 
 </div>
 
@@ -140,7 +150,7 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
 
 {% block content2 %}
 
-    <table class="short-table">   
+    <table class="short-table">
         <tr><td colspan="2"><h3 class="boat-title">Upplýsingar - {{ batar.nafn }}</h3></td></tr>
         <tr><td><i>Síðast uppfært (dags.):</i></td><td><i>{{ batar.uppf_dags|date:'d.m.Y' }}</i></td></tr>
         <tr><td><b>Skipaskrárnúmer:</b> </td><td><b>{{ batar.nr }}</b></td></tr>
@@ -249,11 +259,10 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
         <tr><td>Skipti: </td><td>{{ batar.skipti }}</td></tr>
         {% endif %}
         <tr><td><b>Verð:</b></td><td><b>{{ batar.verd_bat|default:"Óskað er eftir tilboði í bátinn!"|format_number }}</b></td></tr>
-    </table>   
+    </table>
     <script src="{% static 'scripts/js.js' %}"></script>
     {% if batar.sgs or batar.fiskistofa %}
-    <table class="adaptive-table">
-
+    <table class="short-table">
         <tr>
             <td colspan="2">
             <h3>Opinberar upplýsingar um af vef (copy/paste) - {{ batar.nafn }}</h3>
@@ -278,12 +287,12 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
     {% endif %}
 
 {% endblock %}
- 
+
 {% block content3 %}
 {% if batar.heildsko %}
 <table class="short-table">
     <tr><td><h3>Heildarlisti skoðanna - {{ batar.nafn }}</tr>
-    <tr><td><a href="{{ batar.heildsko.url }}" download>Sjá hér heildarlista skoðanna 
+    <tr><td><a href="{{ batar.heildsko.url }}" download>Sjá hér heildarlista skoðanna
         frá Samgöngustofu hér!</a></td></tr>
 </table>
 {% endif %}
@@ -305,38 +314,38 @@ Allar upplýsingar um vél, stjórntæki í brú, ganghraða, keyrslu vélar, ve
 
     <p style="font-size:0.9rem;">
 
-        Skipasali setur eftirfarandi fyrirvara:
+        Skipasali setur eftirfarandi fyrirvara vegna ofangr. kynningar á skipnu:
 
     </p>
 
     <p style="font-size:0.9rem;">
 
-        Nýrri upplýsingar kunna að liggja fyrir um skipið sem komið hafa
-         fram eftir ofangreinda skráningu. Ástandsskoðun að 
-         hálfu sérfræðinga á vél, tækjum og búnaði liggur ekki fyrir hjá skipasala, 
+         Nýrri upplýsingar kunna að liggja fyrir um skipið sem komið hafa
+         fram eftir ofangreinda skráningu. Ástandsskoðun að
+         hálfu sérfræðinga á vél, tækjum og búnaði liggur ekki fyrir hjá skipasala,
          þar með byggir lýsing að mestu leiti á upplýsingum frá eiganda skips
-         (eða hans fulltrúum).  Skipasali tekur fram að hann hefur 
-         ekki verið um borð í skipi á siglingu og getur þar með ekki staðfest 
+         (eða hans fulltrúum).  Skipasali tekur fram að hann hefur
+         ekki verið um borð í skipi á siglingu og getur þar með ekki staðfest
          né ábyrgst mögulegar upplýsingar seljanda um ganghraða, snúningshraða
-         vélar og aðrar sambærilegar upplýsingar sem eingöngu er hægt að staðfesta 
+         vélar og aðrar sambærilegar upplýsingar sem eingöngu er hægt að staðfesta
          með því að vera um borð í skipi á siglingu.
 
     </p>
 
     <p style="font-size:0.9rem;">
 
-        Jafnframt skal bent á að misræmi kann að vera í skráningu á afli véla hjá 
-        Samgöngustofu og framleiðanda vélar.  Afl véla hjá Samgöngustofu er skráð
-        samkvæmt reglugerð nr. 520/2006 þar sem m.a. kemur fram: „Þegar skráð er afl
-        véla, skal skrá það í kW og miða við mesta stöðuga álag sem framleiðandi 
-        gefur upp fyrir umrædda vélargerð og árgerð.“  Skráning á afli vélar hjá 
+        Misræmi kann að vera í skráningu á afli véla hjá Samgöngustofu og framleiðanda vélar.
+        Afl véla hjá Samgöngustofu er skráð samkvæmt reglugerð nr. 520/2006 þar sem m.a. kemur
+        fram: „Þegar skráð er afl véla, skal skrá það í kW og miða við mesta stöðuga álag sem
+        framleiðandi gefur upp fyrir umrædda vélargerð og árgerð.“  Skráning á afli vélar hjá
         framleiðanda hefur gjarnan önnur viðmið.
     </p>
 
     <p style="font-size:0.9rem;">
 
-        Skipasali tekur fram að ofangreind kynning er ekki söluyfirlit fyrir 
-        skipið. Hægt að óska eftir söluyfirliti frá skipasala með því að senda fyrirspurn.
+        Skipasali tekur fram að ofangreind kynning er ekki söluyfirlit fyrir skipið. Hafi
+        viðskiptavinir áhuga á að gera tilboð í skipið hafið þá samband og skipsali mun
+        senda söluyfirlit þar sem kunna að koma fram nýrri uppfærðar upplýsingar um skipið.
 
     </p>
 

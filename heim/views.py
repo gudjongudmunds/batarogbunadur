@@ -49,18 +49,21 @@ class IndexView(TemplateView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
 
+        # Two boats, ordered by rodun
         context['batar_list'] = (
             Batar.objects
             .filter(birta=True)
-            .order_by('-nyskr_dags')[:2]
+            .order_by('-rodun')[:2]
         )
 
+        # Two equipment listings, ordered by rodun
         context['bunadur_list'] = (
             Bunadur.objects
             .filter(birta=True)
-            .order_by('-nyskr_dags')[:2]
+            .order_by('-rodun')[:2]
         )
 
+        # Two newest fishing quota listings
         aflaheim_list = sorted(
             chain(
                 Aflhlutdeild.objects.filter(birta=True),

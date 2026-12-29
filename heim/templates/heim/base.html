@@ -20,7 +20,6 @@
     <link rel="stylesheet"
           href="{% static 'bobstyle.css' %}">
 
-    <script src="{% static 'js/form_script.js' %}" defer></script>
     <script src="{% static 'js/feedback.js' %}" defer></script>
     <script src="{% static 'js/announcement.js' %}" defer></script>
     <script src="{% static 'js/hafnir.js' %}" defer></script>
@@ -163,21 +162,21 @@
             {% if has_batar %}
             <a href="{% url 'baturlisti_sida' %}"
             class="{% if '/batar/' in request.path %}active{% endif %}">
-            Bátar
+            Bátalisti
             </a>
             {% endif %}
 
             {% if has_bunadur %}
             <a href="{% url 'bunadurlisti_sida' %}"
             class="{% if '/bunadur/' in request.path %}active{% endif %}">
-            Búnaður
+            Búnaðarlisti
             </a>
             {% endif %}
 
             {% if has_aflaheimildir %}
             <a href="{% url 'aflaheimlisti_sida' %}"
             class="{% if '/aflaheimildir/' in request.path %}active{% endif %}">
-            Aflaheimildir
+            Aflaheimildir listi
             </a>
             {% endif %}
         </div>
@@ -233,7 +232,7 @@
 </div>
 {% endif %}
 
-<main class="main-content">
+<main class="main-content" id="main-content">
     {% block content1 %}{% endblock %}
     {% block content2 %}{% endblock %}
     {% block content3 %}{% endblock %}
@@ -315,6 +314,59 @@
 </div>
 
 {% endif %}
+
+<script>
+(function () {
+    const mobileOnly = window.matchMedia("(max-width: 768px)");
+
+    const allowedPaths = [
+        "/batar/",
+        "/bunadur/",
+        "/aflaheimildir/"
+    ];
+
+    function scrollToContent() {
+        if (!mobileOnly.matches) {
+            return;
+        }
+
+        // Do not override an explicitly requested anchor.
+        if (window.location.hash) {
+            return;
+        }
+
+        const path = window.location.pathname;
+
+        if (!allowedPaths.some(prefix => path.startsWith(prefix))) {
+            return;
+        }
+
+        const mainContent = document.getElementById("main-content");
+
+        if (!mainContent) {
+            return;
+        }
+
+        window.scrollTo({
+            top: mainContent.getBoundingClientRect().top + window.scrollY,
+            behavior: "instant"
+        });
+    }
+
+    // Scroll when a new page is opened.
+    window.addEventListener("load", scrollToContent);
+
+    // Preserve the browser's scroll position when going Back/Forward.
+    window.addEventListener("pageshow", function (event) {
+        if (event.persisted) {
+            return;
+        }
+    });
+})();
+</script>
+
+</body>
+</html>
 
 </body>
 </html>

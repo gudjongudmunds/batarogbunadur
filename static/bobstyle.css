@@ -1738,75 +1738,6 @@ h3 {
     }
 }
 
-.feedback-modal {
-    display:none;
-    position:fixed;
-    inset:0;
-    background:rgba(0,0,0,0.6);
-    z-index:9999;
-}
-
-.feedback-content {
- background: #fff;
- width: 90%;
- max-width: 380px;
- padding: 20px;
- border-radius: 16px;
- box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-}
-
-
-.stars {
-    font-size:36px;
-    color:#ccc;
-    cursor:pointer;
-    margin:15px 0;
-}
-
-.stars span.selected {
-    color:gold;
-}
-
-#feedback-comment {
-    width:100%;
-    min-height:100px;
-    padding:10px;
-    margin-top:10px;
-    margin-bottom:15px;
-}
-
-#send-feedback {
-    background:#0077cc;
-    color:white;
-    border:none;
-    padding:12px 20px;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.feedback-content {
-    position: relative;
-}
-
-.close-feedback {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    width: 28px;
-    height: 28px;
-    border: none;
-    background: transparent;
-    font-size: 24px;
-    font-weight: bold;
-    color: #666;
-    cursor: pointer;
-    line-height: 1;
-    padding: 0;
-}
-
-.close-feedback:hover {
-    color: #d00;
-}
 
 @keyframes pulse-banner {
     0% { opacity: 1; }
@@ -1822,32 +1753,38 @@ h3 {
 .announcement-banner {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 22px;
 
-    width: 100%;
-    box-sizing: border-box;
+    max-width: 1100px;
+    margin: 22px auto;
+    padding: 22px 28px;
 
-    padding: 14px 24px;
+    background: linear-gradient(
+        135deg,
+        #e8f3ff,
+        #ffffff
+    );
 
-    background: #edf5fb;
-    border-top: 1px solid #d2e3f0;
-    border-bottom: 1px solid #c2d9eb;
+    border: 2px solid #2874a6;
+    border-left: 7px solid #1769aa;
+    border-radius: 14px;
 
-    color: #173b52;
+    box-shadow: 0 6px 22px rgba(0, 50, 100, 0.15);
 
     position: relative;
 }
+
 
 /* ==========================================
    ANNOUNCEMENT IMAGE
 ========================================== */
 
 .announcement-banner-image {
-    width: 75px;
-    height: 75px;
+    width: 220px;
+    height: 160px;
 
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 10px;
 
     flex-shrink: 0;
 }
@@ -1863,22 +1800,15 @@ h3 {
 
 .announcement-banner-content strong {
     display: block;
-
-    font-size: 16px;
-    font-weight: 600;
-
-    color: #0b5ed7;
-
-    margin-bottom: 4px;
+    font-size: 1.35rem;
+    color: #123f65;
+    margin-bottom: 10px;
 }
 
 .announcement-banner-message {
-    font-size: 14px;
-    line-height: 1.5;
-
-    color: #333;
-
-    overflow-wrap: anywhere;
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #263746;
 }
 
 /* ==========================================
@@ -1886,24 +1816,21 @@ h3 {
 ========================================== */
 
 .announcement-banner-close {
-    background: transparent;
+    position: absolute;
+    top: 10px;
+    right: 12px;
+
+    background: #1769aa;
+    color: white;
+
     border: none;
+    border-radius: 50%;
 
-    color: #6b7280;
+    width: 30px;
+    height: 30px;
 
-    font-size: 24px;
-    line-height: 1;
-
+    font-size: 20px;
     cursor: pointer;
-
-    padding: 6px 10px;
-
-    border-radius: 6px;
-
-    flex-shrink: 0;
-
-    transition: background 0.2s ease,
-                color 0.2s ease;
 }
 
 .announcement-banner-close:hover {
@@ -1920,25 +1847,31 @@ h3 {
    MOBILE
 ========================================== */
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
 
     .announcement-banner {
-        padding: 12px;
-        gap: 10px;
-        align-items: flex-start;
+        flex-direction: column;
+        align-items: stretch;
+
+        margin: 14px 10px;
+        padding: 18px;
+
+        gap: 14px;
     }
 
     .announcement-banner-image {
-        width: 48px;
-        height: 48px;
+        width: 100%;
+        height: 220px;
+        object-fit: contain;
+        background: #ffffff;
     }
 
     .announcement-banner-content strong {
-        font-size: 14px;
+        font-size: 1.2rem;
     }
 
     .announcement-banner-message {
-        font-size: 13px;
+        font-size: 1rem;
     }
 
     .announcement-banner-close {
@@ -2798,4 +2731,321 @@ h3 {
         display: none !important;
     }
 
+}
+
+/* ==========================================
+   MOBILE - WORD OF THE DAY
+   Prevent overlap with contact information
+========================================== */
+
+@media (max-width: 600px) {
+
+    .logo-wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        min-height: 0;
+        gap: 10px;
+        padding-bottom: 12px;
+    }
+
+    .word-of-day {
+        position: static !important;
+        transform: none !important;
+
+        width: calc(100% - 24px);
+        max-width: 360px;
+
+        margin: 0 auto;
+        box-sizing: border-box;
+
+        text-align: center;
+    }
+
+    .word-of-day details {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .word-of-day summary {
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+
+    .word-of-day p {
+        margin: 10px 0 0;
+        overflow-wrap: anywhere;
+        line-height: 1.5;
+    }
+
+    .contact-panel {
+        position: relative;
+        clear: both;
+
+        width: 100%;
+        box-sizing: border-box;
+
+        padding: 10px 12px;
+        text-align: center;
+
+        overflow-wrap: anywhere;
+    }
+
+}
+
+/* ==========================================
+   VEFUMSÖGN - NETT OG NÚTÍMALEG
+========================================== */
+
+/* Bakgrunnur gluggans */
+
+.feedback-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+/* Umsagnarglugginn */
+
+.feedback-content {
+    position: relative;
+
+    width: 100%;
+    max-width: 380px;
+    max-height: 85vh;
+
+    padding: 20px 22px;
+
+    background: #ffffff;
+    border-radius: 14px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+    text-align: center;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* Fyrirsögn */
+
+.feedback-content h3 {
+    margin: 0 0 8px;
+
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: #173f63;
+}
+
+/* Undirfyrirsögn */
+
+.feedback-content h5 {
+    margin: 0 0 14px;
+
+    font-size: 0.85rem;
+    font-weight: 400;
+    line-height: 1.4;
+
+    color: #555;
+}
+
+/* ==========================================
+   STJÖRNUGJÖF
+========================================== */
+
+.stars {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 8px;
+    margin: 8px 0 14px;
+}
+
+.stars span {
+    font-size: 1.8rem;
+    line-height: 1;
+
+    color: #cccccc;
+    cursor: pointer;
+
+    transition: color 0.2s ease,
+                transform 0.2s ease;
+}
+
+.stars span:hover {
+    transform: scale(1.12);
+}
+
+/* Valdar stjörnur */
+
+.stars span.selected {
+    color: #f4b400;
+}
+
+/* ==========================================
+   ATHUGASEMDAREITUR
+========================================== */
+
+#feedback-comment {
+    display: block;
+
+    width: 100%;
+    height: 75px;
+    min-height: 75px;
+
+    padding: 10px 12px;
+
+    border: 1px solid #ccd5df;
+    border-radius: 8px;
+
+    background: #fafafa;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    line-height: 1.4;
+
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+#feedback-comment:focus {
+    outline: none;
+    border-color: #2874a6;
+
+    box-shadow: 0 0 0 2px rgba(40, 116, 166, 0.15);
+}
+
+/* ==========================================
+   HNAPPAR
+========================================== */
+
+#send-feedback,
+#close-feedback {
+    display: inline-block;
+
+    margin: 12px 4px 0;
+    padding: 9px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+/* Senda */
+
+#send-feedback {
+    background: #1769aa;
+    color: #ffffff;
+}
+
+#send-feedback:hover {
+    background: #105184;
+    transform: translateY(-1px);
+}
+
+/* Loka */
+
+#close-feedback {
+    background: #e8edf2;
+    color: #334455;
+}
+
+#close-feedback:hover {
+    background: #d6dfe8;
+}
+
+/* ==========================================
+   FARSÍMAR
+========================================== */
+
+@media (max-width: 600px) {
+
+    .feedback-modal {
+        padding: 10px;
+    }
+
+    .feedback-content {
+        max-width: 340px;
+        max-height: 80vh;
+
+        padding: 16px 18px;
+        border-radius: 12px;
+    }
+
+    .feedback-content h3 {
+        font-size: 1.05rem;
+        margin-bottom: 6px;
+    }
+
+    .feedback-content h5 {
+        font-size: 0.8rem;
+        margin-bottom: 10px;
+    }
+
+    .stars {
+        gap: 7px;
+        margin: 6px 0 12px;
+    }
+
+    .stars span {
+        font-size: 1.6rem;
+    }
+
+    #feedback-comment {
+        height: 65px;
+        min-height: 65px;
+
+        font-size: 0.85rem;
+    }
+
+    #send-feedback,
+    #close-feedback {
+        padding: 8px 14px;
+        font-size: 0.85rem;
+        margin-top: 10px;
+    }
+}
+
+/* ==========================================
+   MJÖG LITLIR SKJÁIR
+========================================== */
+
+@media (max-width: 360px) {
+
+    .feedback-content {
+        padding: 14px;
+    }
+
+    .stars {
+        gap: 5px;
+    }
+
+    .stars span {
+        font-size: 1.45rem;
+    }
+
+    #send-feedback,
+    #close-feedback {
+        padding: 8px 12px;
+    }
 }
