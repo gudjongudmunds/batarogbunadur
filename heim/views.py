@@ -71,6 +71,6 @@ class IndexView(TemplateView):
             reverse=True
         )
 
-        context['aflaheim_list'] = aflaheim_list[:3]
+        context['aflaheim_list'] = aflaheim_list[:2]
 
         return context
