@@ -2462,32 +2462,34 @@ h3 {
     margin-bottom: 0;
 }
 
-/* ENQUIRY */
+/* ==========================================
+   ENQUIRY - AFLAHEIMILDIR
+========================================== */
 
-.quota-enquiry-section*{
+.quota-enquiry-section {
     max-width: 820px;
-    margin* 20px auto 35px;
-    padding: 22px*15px;
+    margin: 20px auto 35px;
+    padding: 22px 15px;
 
     text-align: center;
 
-*   background: #f4*8fb;
-    border: 1px solid*#dce5eb;
+    background: #f4f8fb;
+    border: 1px solid #dce5eb;
     border-radius: 12px;
-*
-
-*quota-enquiry-section h2 {
-    fon*-size: 20px;
-    color: #173b52;
- *  margin: 0 0 18px;
 }
 
-.quota-enqu*ry-button {
-    display: inline-bl*ck;
-    max-width: 100%;
-    box-s*zing: border-box;
+.quota-enquiry-section h2 {
+    font-size: 20px;
+    color: #173b52;
+    margin: 0 0 18px;
+}
 
-    padding: 13*x 22px;
+.quota-enquiry-button {
+    display: inline-block;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 13px 22px;
 
     background: #0b5ed7;
     color: #fff;
@@ -2503,6 +2505,77 @@ h3 {
 .quota-enquiry-button:hover {
     background: #084298;
     color: #fff;
+}
+
+/* ==========================================
+   MOBILE - AFLAHEIMILDIR
+========================================== */
+
+@media (max-width: 600px) {
+
+    .quota-detail-page {
+        margin: 15px auto;
+        padding: 0 10px;
+    }
+
+    .quota-detail-header h1 {
+        font-size: 21px;
+    }
+
+    .quota-detail-image {
+        padding: 10px;
+    }
+
+    .quota-detail-image img {
+        max-height: 220px;
+    }
+
+    .quota-detail-info {
+        padding: 5px 15px;
+    }
+
+    .quota-detail-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 5px;
+        padding: 12px 0;
+    }
+
+    .quota-label {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .quota-value {
+        font-size: 15px;
+        font-weight: 500;
+    }
+
+    .quota-description-card {
+        margin-top: 15px;
+        padding: 16px;
+    }
+
+    .quota-description-card h2 {
+        font-size: 18px;
+    }
+
+    .quota-description-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .quota-enquiry-section {
+        margin: 15px 10px 25px;
+        padding: 18px 12px;
+    }
+
+    .quota-enquiry-button {
+        display: block;
+        width: 100%;
+        padding: 14px 10px;
+        font-size: 14px;
+        text-align: center;
+    }
 }
 
 /* ==========================================
@@ -2800,252 +2873,252 @@ h3 {
 
 /* Bakgrunnur gluggans */
 
-.feedback-modal {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-
-    background: rgba(0, 0, 0, 0.55);
-
-    align-items: center;
-    justify-content: center;
-
-    padding: 15px;
-    box-sizing: border-box;
-}
-
-/* Umsagnarglugginn */
-
-.feedback-content {
-    position: relative;
-
-    width: 100%;
-    max-width: 380px;
-    max-height: 85vh;
-
-    padding: 20px 22px;
-
-    background: #ffffff;
-    border-radius: 14px;
-
-    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
-
-    text-align: center;
-    overflow-y: auto;
-    box-sizing: border-box;
-}
-
-/* Fyrirsögn */
-
-.feedback-content h3 {
-    margin: 0 0 8px;
-
-    font-size: 1.15rem;
-    font-weight: 700;
-    line-height: 1.3;
-
-    color: #173f63;
-}
-
-/* Undirfyrirsögn */
-
-.feedback-content h5 {
-    margin: 0 0 14px;
-
-    font-size: 0.85rem;
-    font-weight: 400;
-    line-height: 1.4;
-
-    color: #555;
-}
-
-/* ==========================================
-   STJÖRNUGJÖF
-========================================== */
-
-.stars {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    gap: 8px;
-    margin: 8px 0 14px;
-}
-
-.stars span {
-    font-size: 1.8rem;
-    line-height: 1;
-
-    color: #cccccc;
-    cursor: pointer;
-
-    transition: color 0.2s ease,
-                transform 0.2s ease;
-}
-
-.stars span:hover {
-    transform: scale(1.12);
-}
-
-/* Valdar stjörnur */
-
-.stars span.selected {
-    color: #f4b400;
-}
-
-/* ==========================================
-   ATHUGASEMDAREITUR
-========================================== */
-
-#feedback-comment {
-    display: block;
-
-    width: 100%;
-    height: 75px;
-    min-height: 75px;
-
-    padding: 10px 12px;
-
-    border: 1px solid #ccd5df;
-    border-radius: 8px;
-
-    background: #fafafa;
-
-    font-family: inherit;
-    font-size: 0.9rem;
-    line-height: 1.4;
-
-    resize: vertical;
-    box-sizing: border-box;
-}
-
-#feedback-comment:focus {
-    outline: none;
-    border-color: #2874a6;
-
-    box-shadow: 0 0 0 2px rgba(40, 116, 166, 0.15);
-}
-
-/* ==========================================
-   HNAPPAR
-========================================== */
-
-#send-feedback,
-#close-feedback {
-    display: inline-block;
-
-    margin: 12px 4px 0;
-    padding: 9px 18px;
-
-    border: none;
-    border-radius: 8px;
-
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: background 0.2s ease,
-                transform 0.2s ease;
-}
-
-/* Senda */
-
-#send-feedback {
-    background: #1769aa;
-    color: #ffffff;
-}
-
-#send-feedback:hover {
-    background: #105184;
-    transform: translateY(-1px);
-}
-
-/* Loka */
-
-#close-feedback {
-    background: #e8edf2;
-    color: #334455;
-}
-
-#close-feedback:hover {
-    background: #d6dfe8;
-}
-
-/* ==========================================
-   FARSÍMAR
-========================================== */
-
-@media (max-width: 600px) {
-
     .feedback-modal {
-        padding: 10px;
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+
+        background: rgba(0, 0, 0, 0.55);
+
+        align-items: center;
+        justify-content: center;
+
+        padding: 15px;
+        box-sizing: border-box;
     }
+
+    /* Umsagnarglugginn */
 
     .feedback-content {
-        max-width: 340px;
-        max-height: 80vh;
+        position: relative;
 
-        padding: 16px 18px;
-        border-radius: 12px;
+        width: 100%;
+        max-width: 380px;
+        max-height: 85vh;
+
+        padding: 20px 22px;
+
+        background: #ffffff;
+        border-radius: 14px;
+
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+
+        text-align: center;
+        overflow-y: auto;
+        box-sizing: border-box;
     }
+
+    /* Fyrirsögn */
 
     .feedback-content h3 {
-        font-size: 1.05rem;
-        margin-bottom: 6px;
+        margin: 0 0 8px;
+
+        font-size: 1.15rem;
+        font-weight: 700;
+        line-height: 1.3;
+
+        color: #173f63;
     }
+
+    /* Undirfyrirsögn */
 
     .feedback-content h5 {
-        font-size: 0.8rem;
-        margin-bottom: 10px;
+        margin: 0 0 14px;
+
+        font-size: 0.85rem;
+        font-weight: 400;
+        line-height: 1.4;
+
+        color: #555;
     }
 
+    /* ==========================================
+    STJÖRNUGJÖF
+    ========================================== */
+
     .stars {
-        gap: 7px;
-        margin: 6px 0 12px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        gap: 8px;
+        margin: 8px 0 14px;
     }
 
     .stars span {
-        font-size: 1.6rem;
+        font-size: 1.8rem;
+        line-height: 1;
+
+        color: #cccccc;
+        cursor: pointer;
+
+        transition: color 0.2s ease,
+                    transform 0.2s ease;
     }
+
+    .stars span:hover {
+        transform: scale(1.12);
+    }
+
+    /* Valdar stjörnur */
+
+    .stars span.selected {
+        color: #f4b400;
+    }
+
+    /* ==========================================
+    ATHUGASEMDAREITUR
+    ========================================== */
 
     #feedback-comment {
-        height: 65px;
-        min-height: 65px;
+        display: block;
 
-        font-size: 0.85rem;
+        width: 100%;
+        height: 75px;
+        min-height: 75px;
+
+        padding: 10px 12px;
+
+        border: 1px solid #ccd5df;
+        border-radius: 8px;
+
+        background: #fafafa;
+
+        font-family: inherit;
+        font-size: 0.9rem;
+        line-height: 1.4;
+
+        resize: vertical;
+        box-sizing: border-box;
     }
+
+    #feedback-comment:focus {
+        outline: none;
+        border-color: #2874a6;
+
+        box-shadow: 0 0 0 2px rgba(40, 116, 166, 0.15);
+    }
+
+    /* ==========================================
+    HNAPPAR
+    ========================================== */
 
     #send-feedback,
     #close-feedback {
-        padding: 8px 14px;
-        font-size: 0.85rem;
-        margin-top: 10px;
-    }
-}
+        display: inline-block;
 
-/* ==========================================
-   MJÖG LITLIR SKJÁIR
-========================================== */
+        margin: 12px 4px 0;
+        padding: 9px 18px;
 
-@media (max-width: 360px) {
+        border: none;
+        border-radius: 8px;
 
-    .feedback-content {
-        padding: 14px;
-    }
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 600;
 
-    .stars {
-        gap: 5px;
+        cursor: pointer;
+
+        transition: background 0.2s ease,
+                    transform 0.2s ease;
     }
 
-    .stars span {
-        font-size: 1.45rem;
+    /* Senda */
+
+    #send-feedback {
+        background: #1769aa;
+        color: #ffffff;
     }
 
-    #send-feedback,
+    #send-feedback:hover {
+        background: #105184;
+        transform: translateY(-1px);
+    }
+
+    /* Loka */
+
     #close-feedback {
-        padding: 8px 12px;
+        background: #e8edf2;
+        color: #334455;
     }
-}
+
+    #close-feedback:hover {
+        background: #d6dfe8;
+    }
+
+    /* ==========================================
+    FARSÍMAR
+    ========================================== */
+
+    @media (max-width: 600px) {
+
+        .feedback-modal {
+            padding: 10px;
+        }
+
+        .feedback-content {
+            max-width: 340px;
+            max-height: 80vh;
+
+            padding: 16px 18px;
+            border-radius: 12px;
+        }
+
+        .feedback-content h3 {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .feedback-content h5 {
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+        }
+
+        .stars {
+            gap: 7px;
+            margin: 6px 0 12px;
+        }
+
+        .stars span {
+            font-size: 1.6rem;
+        }
+
+        #feedback-comment {
+            height: 65px;
+            min-height: 65px;
+
+            font-size: 0.85rem;
+        }
+
+        #send-feedback,
+        #close-feedback {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+    }
+
+    /* ==========================================
+    MJÖG LITLIR SKJÁIR
+    ========================================== */
+
+    @media (max-width: 360px) {
+
+        .feedback-content {
+            padding: 14px;
+        }
+
+        .stars {
+            gap: 5px;
+        }
+
+        .stars span {
+            font-size: 1.45rem;
+        }
+
+        #send-feedback,
+        #close-feedback {
+            padding: 8px 12px;
+        }
+    }
