@@ -23,7 +23,7 @@ Söluskrá fyrir búnað
 
 {% if object_list %}
 
-<table class="compact-table-bunadur">
+<table class="compact-table-bunadur equipment-list-table">
 <thead>
 <tr>
     <td></td>
@@ -84,33 +84,41 @@ Söluskrá fyrir búnað
 
     {% for bun in object_list %}
 
-        <tr class="clickable-row"
-            data-href="{% url 'bunadurlysing_sida' bun.slug %}">
+    <tr class="clickable-row"
+        data-href="{% url 'bunadurlysing_sida' bun.slug %}">
 
-            <td>
-                <img src="{{ bun.lmynd.url }}"
-                     alt="{{ bun.nafn }}"
-                     class="table-image img-responsive">
-            </td>
+        <td class="equipment-list-image">
+            {% if bun.lmynd %}
+            <img src="{{ bun.lmynd.url }}"
+                alt="{{ bun.nafn }}"
+                class="table-image img-responsive">
+            {% endif %}
+        </td>
 
-            <td>
-                <a href="{% url 'bunadurlysing_sida' bun.slug %}"
-                   class="detail-link">
-                    {{ bun.nafn }}
-                </a>
-            </td>
+        <td class="equipment-list-name">
+            <a href="{% url 'bunadurlysing_sida' bun.slug %}"
+            class="detail-link">
+                {{ bun.nafn }}
+            </a>
+        </td>
 
-            <td>{{ bun.tegundbun }}</td>
+        <td class="equipment-list-type">
+            {{ bun.tegundbun }}
+        </td>
 
-            <td>{{ bun.stadsetn }}</td>
+        <td class="equipment-list-location">
+            {{ bun.stadsetn }}
+        </td>
 
-            <td>
-                {{ bun.verd_bun|format_number|default:'Tilboð!' }}
-            </td>
+        <td class="equipment-list-price">
+            {{ bun.verd_bun|format_number|default:'Tilboð!' }}
+        </td>
 
-            <td>{{ bun.att }}</td>
+        <td class="equipment-list-owner">
+            {{ bun.att }}
+        </td>
 
-        </tr>
+    </tr>
 
     {% endfor %}
 
@@ -119,7 +127,7 @@ Söluskrá fyrir búnað
 
 {% else %}
 
-<table class="compact-table-bunadur">
+<table class="compact-table-bunadur equipment-list-table">
 
     <thead>
         <tr>

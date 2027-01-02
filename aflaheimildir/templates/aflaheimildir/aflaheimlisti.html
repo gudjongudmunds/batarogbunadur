@@ -68,7 +68,7 @@ Söluskrá aflaheimilda
 
 {% if aflaheimildir %}
 
-<table class="compact-table-aflah">
+<table class="compact-table-aflah quota-list-table">
 
     <thead>
         <tr>
@@ -84,41 +84,38 @@ Söluskrá aflaheimilda
 
     {% for afl in aflaheimildir %}
 
-        <tr class="clickable-row"
-            data-href="{% url afl.detail_url_name afl.slug %}">
+    <tr class="clickable-row"
+        data-href="{% url afl.detail_url_name afl.slug %}">
 
-            <td>
-                {% if afl.lmynd %}
-                <img
-                    src="{{ afl.lmynd.url }}"
-                    alt="{{ afl.tegund }}"
-                    class="table-image img-responsive">
-                {% endif %}
-            </td>
+        <td class="quota-list-image">
+            {% if afl.lmynd %}
+            <img
+                src="{{ afl.lmynd.url }}"
+                alt="{{ afl.tegund }}"
+                class="table-image img-responsive">
+            {% endif %}
+        </td>
 
-            <td>
-                <a href="{% url afl.detail_url_name afl.slug %}"
-                   class="detail-link">
+        <td class="quota-list-name">
+            <a href="{% url afl.detail_url_name afl.slug %}"
+            class="detail-link">
+                {{ afl.tegund }}
+            </a>
+        </td>
 
-                    {{ afl.tegund }}
+        <td class="quota-list-type">
+            {{ afl.tegsjavaraf }}
+        </td>
 
-                </a>
-            </td>
+        <td class="quota-list-amount">
+            {{ afl.magn_birting }}
+        </td>
 
-            <td>
-                {{ afl.tegsjavaraf }}
-            </td>
+        <td class="quota-list-price">
+            {{ afl.aaetl_samt_verd|millions|default:"Tilboð!" }} millj.
+        </td>
 
-            <td>
-                {{ afl.magn_birting }}
-            </td>
-
-            <td>
-                {{ afl.aaetl_samt_verd|millions|default:"Tilboð!" }} millj.
-            </td>
-
-        </tr>
-
+    </tr>
     {% endfor %}
 
     </tbody>
@@ -127,7 +124,7 @@ Söluskrá aflaheimilda
 
 {% else %}
 
-<table class="compact-table-aflah">
+<table class="compact-table-aflah quota-list-table">
 
     <thead>
         <tr>
